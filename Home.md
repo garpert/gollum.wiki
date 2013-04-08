@@ -341,7 +341,3 @@ following syntax:
     }}}}}}
 
 You can replace the string "blue-modern" with any supported style.
-
-## Windows Filename Validation
-
-Note that filenames on windows must not contain any of the following characters `\ / : * ? " < > |`. See [this support article](http://support.microsoft.com/kb/177506) for details.
