@@ -88,12 +88,16 @@ needing to use the metadata syntax. Start gollum with the `--h1-title` flag.
 
 A variety of Gollum tags use a double bracket syntax. For example:
 
-    [[Link]]
+```
+[[Link]]
+```
 
 Some tags will accept attributes which are separated by pipe symbols. For
 example:
 
-    [[Link|Page Title]]
+```
+[[Link|Page Title]]
+```
 
 In all cases, the first thing in the link is what is displayed on the page.
 So, if the tag is an internal wiki link, the first thing in the tag will be
@@ -103,13 +107,17 @@ easily remember which order things should appear in tags.
 
 Some formats, such as MediaWiki, support the opposite syntax:
 
-    [[Page Title|Link]]
+```
+[[Page Title|Link]]
+```
 
 ## Page Links
 
 To link to another Gollum wiki page, use the Gollum Page Link Tag.
 
-    [[Frodo Baggins]]
+```
+[[Frodo Baggins]]
+```
 
 The above tag will create a link to the corresponding page file named
 `Frodo-Baggins.ext` where `ext` may be any of the allowed extension types. The
@@ -121,7 +129,9 @@ conversion is as follows:
 If you'd like the link text to be something that doesn't map directly to the
 page name, you can specify the actual page name after a pipe:
 
-    [[Frodo|Frodo Baggins]]
+```
+[[Frodo|Frodo Baggins]]
+```
 
 The above tag will link to `Frodo-Baggins.ext` using "Frodo" as the link text.
 
@@ -130,17 +140,20 @@ Gollum does a breadth first search and uses the first match that it finds.
 
 Here are a few more examples:
 
-    [[J. R. R. Tolkien]] -> J.-R.-R.-Tolkien.ext
-    [[Movies / The Hobbit]] -> Movies---The-Hobbit.ext
-    [[モルドール]] -> モルドール.ext
-
+```
+[[J. R. R. Tolkien]] -> J.-R.-R.-Tolkien.ext
+[[Movies / The Hobbit]] -> Movies---The-Hobbit.ext
+[[モルドール]] -> モルドール.ext
+```
 
 ## External Links
 
 As a convenience, simple external links can be placed within brackets and they
 will be linked to the given URL with the URL as the link text. For example:
 
-    [[http://example.com]]
+```
+[[http://example.com]]
+```
 
 External links must begin with either "http://" or "https://". If you need
 something more flexible, you can resort to the link syntax in the page's
@@ -181,7 +194,9 @@ whatever works best in your situation.
 To link to static files that are contained in the Gollum repository you should
 use the Gollum File Link Tag.
 
-    [[Gollum|gollum.pdf]]
+```
+[[Gollum|gollum.pdf]]
+```
 
 The first part of the tag is the link text. The path to the file appears after
 the pipe.
@@ -192,48 +207,64 @@ the pipe.
 To display images that are contained in the Gollum repository you should use
 the Gollum Image Tag. This will display the actual image on the page.
 
-    [[gollum.png]]
+```
+[[gollum.png]]
+```
 
 In addition to the simple format, there are a variety of options that you
 can specify between pipe delimiters.
 
 To specify alt text, use the `alt=` option. Default is no alt text.
 
-    [[gollum.png|alt=Gollum and his precious wiki]]
+```
+[[gollum.png|alt=Gollum and his precious wiki]]
+```
 
 To place the image in a frame, use the `frame` option. When combined with the
 `alt=` option, the alt text will be used as a caption as well. Default is no
 frame.
 
-    [[gollum.png|frame|alt=Gollum and his precious wiki]]
+```
+[[gollum.png|frame|alt=Gollum and his precious wiki]]
+```
 
 To specify the alignment of the image on the page, use the `align=` option.
 Possible values are `left`, `center`, and `right`. Default is `left`.
 
-    [[gollum.png|align=center]]
+```
+[[gollum.png|align=center]]
+```
 
 To float an image so that text flows around it, use the `float` option. When
 `float` is specified, only `left` and `right` are valid `align` options.
 Default is not floating. When floating is activated but no alignment is
 specified, default alignment is `left`.
 
-    [[gollum.png|float]]
+```
+[[gollum.png|float]]
+```
 
 By default text will fill up all the space around the image. To control how
 much should show up use this tag to stop and start a new block so that
 additional content doesn't fill in.
 
-    [[_]]
+```
+[[_]]
+```
 
 To specify a max-width, use the `width=` option. Units must be specified in
 either `px` or `em`.
 
-    [[gollum.png|width=400px]]
+```
+[[gollum.png|width=400px]]
+```
 
 To specify a max-height, use the `height=` option. Units must be specified in
 either `px` or `em`.
 
-    [[gollum.png|height=300px]]
+```
+[[gollum.png|height=300px]]
+```
 
 Any of these options may be composed together by simply separating them with
 pipes.
@@ -244,9 +275,11 @@ pipes.
 If you need the literal text of a wiki or static link to show up in your final
 wiki page, simply preface the link with a single quote (like in LISP):
 
-    '[[Page Link]]
-    '[[File Link|file.pdf]]
-    '[[image.jpg]]
+```
+'[[Page Link]]
+'[[File Link|file.pdf]]
+'[[image.jpg]]
+```
 
 This is useful for writing about the link syntax in your wiki pages.
 
@@ -254,7 +287,9 @@ This is useful for writing about the link syntax in your wiki pages.
 
 Gollum has a special tag to insert a table of contents (new in v2.1)
 
-    [[_TOC_]]
+```
+[[_TOC_]]
+```
 
 This tag is case sensitive, use all upper case.  The TOC tag can be inserted
 into the `_Header`, `_Footer` or `_Sidebar` files too.
@@ -275,11 +310,13 @@ In page files you can get automatic syntax highlighting for a wide range of
 languages (courtesy of [Pygments](http://pygments.org/) - must install
 separately) by using the following syntax:
 
+```
     ```ruby
       def foo
         puts 'bar'
       end
     ```
+```
 
 The block must start with three backticks, at the beginning of a line or
 indented with any number of spaces or tabs.
@@ -301,17 +338,21 @@ As an extra feature, you can syntax highlight a file from your repository, allow
 you keep some of your sample code in the main repository. The code-snippet is
 updated when the wiki is rebuilt. You include github code like this:
 
+```
     ```html:github:gollum/gollum/master/test/file_view/1_file.txt```
+```
 
 This will make the builder look at the **gollum user**, in the **gollum project**,
 in the **master branch**, at path **test/file_view/1_file.txt**. It will be
 rewritten to:
 
+```
     ```html
     <ol class="tree">
       <li class="file"><a href="0">0</a></li>
     </ol>
     ```
+```
 
 Which will be parsed as HTML code during the Pygments run, and thereby coloured
 appropriately.
@@ -322,12 +363,12 @@ Start gollum with the `--mathjax` flag. Read more about [MathJax](http://docs.ma
 
 Inline math:
 
-- \\(2^2\\)
+- `\\(2^2\\)`
 
 Display math:
 
-- $$2^2$$
-- \\[2^2\\]
+- `$$2^2$$`
+- `\\[2^2\\]`
 
 ## Sequence Diagrams
 
