@@ -372,7 +372,7 @@ Display math:
 
 ## Sequence Diagrams
 
-You may imbed sequence diagrams into your wiki page (rendered by
+You may embed sequence diagrams into your wiki page (rendered by
 [WebSequenceDiagrams](http://www.websequencediagrams.com) by using the
 following syntax:
 
