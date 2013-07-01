@@ -1,4 +1,4 @@
-# Golum
+# Gollum
 
 ## Repo Structure
 
