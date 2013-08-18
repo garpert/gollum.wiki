@@ -332,11 +332,11 @@ then that whitespace will be ignored (this makes the blocks easier to read in pl
 The block must end with three backticks indented at the same level than the opening
 backticks.
 
-### Github Syntax Highlighting
+### GitHub Syntax Highlighting
 
 As an extra feature, you can syntax highlight a file from your repository, allowing
 you keep some of your sample code in the main repository. The code-snippet is
-updated when the wiki is rebuilt. You include github code like this:
+updated when the wiki is rebuilt. You include GitHub code like this:
 
 ```
     ```html:github:gollum/gollum/master/test/file_view/1_file.txt```
