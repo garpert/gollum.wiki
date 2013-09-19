@@ -386,3 +386,10 @@ following syntax:
     }}}}}}
 
 You can replace the string "blue-modern" with any supported style.
+
+
+## Include other pages
+
+You may insert other pages by using the following syntax:
+
+    [[include:pagename]]
