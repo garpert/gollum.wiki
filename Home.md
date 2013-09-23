@@ -390,6 +390,9 @@ You can replace the string "blue-modern" with any supported style.
 
 ## Include other pages
 
-You may insert other pages by using the following syntax:
+You may include other pages by using the following syntax, where _pagename_ is specified exactly like a link.  But instead of a link, gollum will copy in the page's contents:
 
+```
     [[include:pagename]]
+```
+
