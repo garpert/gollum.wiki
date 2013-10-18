@@ -151,7 +151,7 @@ Here are a few more examples:
 As a convenience, simple external links can be placed within brackets and they
 will be linked to the given URL with the URL as the link text. For example:
 
-```
+```text
 [[http://example.com]]
 ```
 
