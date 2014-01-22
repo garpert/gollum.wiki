@@ -1,1 +1,1 @@
-[Link](some-page]
+[Link](some-page)
