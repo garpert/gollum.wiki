@@ -38,11 +38,11 @@ entries.
 (((Big cats,Tigers,Siberian Tiger)))
 Note that multi-entry terms generate separate index entries.
 
-Here are a couple of image examples: an image:http://www.oregon.gov/ODOT/GOVREL/PublishingImages/Siberischer_tiger_de_edit02.jpg[]
+Here are a couple of image examples: an image:https://fbcdn-profile-a.akamaihd.net/hprofile-ak-ash1/t5/s48x48/373352_262474040495725_1603592444_q.jpg[]
 example inline image followed by an example block image:
 
 .Tiger block image
-image::images/tiger.png[Tiger image]
+image::http://www.oregon.gov/ODOT/GOVREL/PublishingImages/Siberischer_tiger_de_edit02.jpg[Tiger image]
 
 Followed by an example table:
 
