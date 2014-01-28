@@ -310,13 +310,11 @@ In page files you can get automatic syntax highlighting for a wide range of
 languages (courtesy of [Pygments](http://pygments.org/) - must install
 separately) by using the following syntax:
 
-```
     ```ruby
       def foo
         puts 'bar'
       end
     ```
-```
 
 The block must start with three backticks, at the beginning of a line or
 indented with any number of spaces or tabs.
@@ -338,21 +336,18 @@ As an extra feature, you can syntax highlight a file from your repository, allow
 you keep some of your sample code in the main repository. The code-snippet is
 updated when the wiki is rebuilt. You include GitHub code like this:
 
-```
     ```html:github:gollum/gollum/master/test/file_view/1_file.txt```
-```
+
 
 This will make the builder look at the **gollum user**, in the **gollum project**,
 in the **master branch**, at path **test/file_view/1_file.txt**. It will be
 rewritten to:
 
-```
     ```html
     <ol class="tree">
       <li class="file"><a href="0">0</a></li>
     </ol>
     ```
-```
 
 Which will be parsed as HTML code during the Pygments run, and thereby coloured
 appropriately.
@@ -392,7 +387,5 @@ You can replace the string "blue-modern" with any supported style.
 
 You may include other pages by using the following syntax, where _pagename_ is specified exactly like a link.  But instead of a link, gollum will copy in the page's contents:
 
-```
     [[include:pagename]]
-```
 
