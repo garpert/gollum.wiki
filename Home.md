@@ -276,9 +276,9 @@ If you need the literal text of a wiki or static link to show up in your final
 wiki page, simply preface the link with a single quote (like in LISP):
 
 ```
-'[[Page Link]]
-'[[File Link|file.pdf]]
-'[[image.jpg]]
+''[[Page Link]]
+''[[File Link|file.pdf]]
+''[[image.jpg]]
 ```
 
 This is useful for writing about the link syntax in your wiki pages.
