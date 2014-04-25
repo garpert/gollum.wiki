@@ -389,4 +389,3 @@ You may include other pages by using the following syntax, where _pagename_ is s
 
     [[include:pagename]]
 
-test
