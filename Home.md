@@ -307,8 +307,7 @@ Precious::App.set(:wiki_options, {:universal_toc => true})
 ## Syntax Highlighting
 
 In page files you can get automatic syntax highlighting for a wide range of
-languages (courtesy of [Pygments](http://pygments.org/) - must install
-separately) by using the following syntax:
+languages (courtesy of [Rouge](https://github.com/jayferd/rouge) or [Pygments](http://pygments.org/) if installed) by using the following syntax:
 
     ```ruby
       def foo
