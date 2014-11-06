@@ -1,1 +1,0 @@
-This page is cool and should link to [[Home]].
