@@ -10,7 +10,7 @@ A rugged adapter is under development (contributors welcome!). Once this adapter
 
 # [RJGit](https://github.com/repotag/gollum-lib_rjgit_adapter)
 
-A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit). The hope is that with this adapter, it will become possible to run gollum with JRuby. But don't hold your breath, there are still many obstacles standing in the way of this becoming reality.
+A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit), a JRuby wrapper library for JGit. The hope is that with this adapter, it will become possible to run gollum with JRuby. But don't hold your breath, there are still many obstacles standing in the way of this becoming reality.
 
 # Changing adapters
 There are two ways to change adapters.
@@ -38,3 +38,13 @@ There are two ways to change adapters.
 * If everything passes, open a pull request
 
 ## Adding your own adapter
+There are generic adapter specs for the gollum project. If you're starting a new adapter project, be sure to begin by making these specs pass. To include them, add the following line to the project's Gemfile:
+```ruby
+gem 'adapter_specs', :git => 'https://github.com/gollum/adapter_specs.git'
+```
+Then in `spec/spec_helper.rb` add the following lines:
+```ruby
+gem_spec = Gem::Specification.find_by_name('adapter_specs')
+gem_spec_dir = "#{gem_spec.gem_dir}/#{gem_spec.require_paths[0]}"
+Dir.glob("#{gem_spec_dir}/**/*.rb").each {|spec| require "#{spec}"}
+```
