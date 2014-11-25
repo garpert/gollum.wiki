@@ -1,0 +1,40 @@
+For a long time, gollum relied on [grit](https://github.com/mojombo/grit) for manipulating git repositories. Unfortunately, the grit project was abandoned, which made us decide to switch to a grit fork maintained by the gitlab team. Still, gollum's use of grit has several disadvantages, most saliently the fact that grit's dependency on Posix:Spawn prohibits it to run on Windows or with JRuby. To remedy that, we have made an effort to start moving away from grit. And the first step in that process was to introduce a Gollum::Git abstraction layer and an adapter pattern. That way, it will be much easier in the future to change gollum's git backend.
+
+# [Grit](https://github.com/gollum/grit_adapter)
+
+At present, gollum uses the grit-adapter by default. This adapter uses gitlab-grit to manipulate git repositories. 
+
+# [Rugged](https://github.com/gollum/rugged_adapter)
+
+A rugged adapter is under development (contributors welcome!). Once this adapter is fully functional, the plan is to make it the default adapter instead of the grit-adapter. Until then, using this adapter is at your own risk.
+
+# [RJGit](https://github.com/repotag/gollum-lib_rjgit_adapter)
+
+A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit). The hope is that with this adapter, it will become possible to run gollum with JRuby. But don't hold your breath, there are still many obstacles standing in the way of this becoming reality.
+
+# Changing adapters
+There are two ways to change adapters.
+## With a commandline option
+```bash
+./bin/gollum --git-adapter [ADAPTER]
+```
+## In `config.rb`
+(To be worked out.)
+```ruby
+
+```
+
+# How to contribute
+
+## To existing adapters
+* Fork the `gollum-lib` repository
+* Fork the adapter you're interested in
+* Change `gollum-lib`'s Gemfile to point to your local adapter (`gem ADAPTER, :path => PATH`)
+* Run `bundle install`
+* Write a test case
+* Write your code
+* Run the adapter's test suite
+* Run `gollum-lib`s test suite
+* If everything passes, open a pull request
+
+## Adding your own adapter
