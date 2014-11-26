@@ -388,3 +388,10 @@ You may include other pages by using the following syntax, where _pagename_ is s
 
     [[include:pagename]]
 
+## Macros
+
+If you need other syntaxes, Gollum allows the use of special Macros, for example:
+
+    <<AllPages()>>
+
+See [[Macros]].
