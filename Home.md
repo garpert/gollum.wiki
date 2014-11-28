@@ -395,3 +395,8 @@ If you need other syntaxes, Gollum allows the use of special Macros, for example
     <<AllPages()>>
 
 See [[Macros]].
+
+## Misc options
+
+* [[Uploading files]]
+* [[Configuring page titles|Page titles]]
