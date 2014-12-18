@@ -14,7 +14,7 @@ The following Macros are enabled in Gollum by default.
 
 # Defining your own Macros 
 
-You can define your own Macros by subclassing the `Gollum::Macro` class and overriding the `render` method. For example, here is a Macro that simply prints the arguments passed to it ([taken from the gollum-lib tests](https://github.com/gollum/gollum-lib/blob/rc/test/test_macros.rb)):
+The Macro class is defined in [gollum-lib](https://github.com/gollum/gollum-lib). You can define your own Macros by subclassing the `Gollum::Macro` class and overriding the `render` method. For example, here is a Macro that simply prints the arguments passed to it ([taken from the gollum-lib tests](https://github.com/gollum/gollum-lib/blob/rc/test/test_macros.rb)):
 ```ruby
 class Gollum::Macro::ListArgs < Gollum::Macro
   def render(*args)
