@@ -43,8 +43,8 @@ single namespace for page names, so all page files should have globally unique
 names regardless of where they are located in the repository.
 
 The special page file `Home.ext` (where the extension is one of the supported
-formats) will be used as the entrance page to your wiki. If it is missing, an
-automatically generated table of contents will be shown instead.
+formats) will be used as the entrance page to your wiki. If it is missing, you
+will be prompted to create that page.
 
 ## Sidebar Files
 
