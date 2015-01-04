@@ -307,7 +307,11 @@ Precious::App.set(:wiki_options, {:universal_toc => true})
 ## Syntax Highlighting
 
 In page files you can get automatic syntax highlighting for a wide range of
-languages (courtesy of [Rouge](https://github.com/jayferd/rouge) or [Pygments](http://pygments.org/) if installed) by using the following syntax:
+languages (courtesy of [Rouge](https://github.com/jayferd/rouge) or [Pygments](http://pygments.org/) if it is installed) in two ways. Note that these code blocks are a gollum-wide feature that is present in every markup, in addition to each markup's own way of defining code blocks.
+
+### Backticks
+
+Use the following syntax:
 
     ```ruby
       def foo
@@ -328,6 +332,18 @@ then that whitespace will be ignored (this makes the blocks easier to read in pl
 
 The block must end with three backticks indented at the same level than the opening
 backticks.
+
+### Tildes
+
+[Kramdown-style](http://kramdown.gettalong.org/syntax.html#fenced-code-blocks). Use:
+
+```
+~~~~~~~~
+Here comes some code.
+~~~~~~~~
+```
+
+The starting line needs to begin with three or more tilde characters (~) and the closing line needs to have at least the number of tildes the starting line has.
 
 ### GitHub Syntax Highlighting
 
