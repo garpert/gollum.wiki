@@ -337,11 +337,9 @@ backticks.
 
 [Kramdown-style](http://kramdown.gettalong.org/syntax.html#fenced-code-blocks). Use:
 
-```
 ~~~~~~~~
 Here comes some code.
 ~~~~~~~~
-```
 
 The starting line needs to begin with three or more tilde characters (~) and the closing line needs to have at least the number of tildes the starting line has.
 
