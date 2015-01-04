@@ -14,9 +14,19 @@ A third-party adapter is being developed that uses [RJGit](https://github.com/re
 
 # Changing adapters
 
+Make sure your desired adapter is installed via `gem install`.
+
 Use the commandline option:
 ```bash
 ./bin/gollum --adapter [ADAPTER]
+```
+
+Or when mounting Gollum in a rack app manually, set the following constant (in `config.ru`) *before* you require `gollum`:
+
+```ruby
+module Gollum
+  Gollum::GIT_ADAPTER = "my" # To require 'my_adapter'
+end
 ```
 
 Known adapters are defined in `gollum-lib`'s `lib/gollum-lib.rb` file.
