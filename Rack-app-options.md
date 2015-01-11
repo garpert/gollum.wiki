@@ -14,7 +14,7 @@ run Precious::App
 ```
 Your Rack middleware can pass author details to Gollum in a Hash in the session under the 'gollum.author' key.
 
-== The options hash
+## The options hash
 
 The options available for the `:wiki_options` hash mostly correspond to the arguments used when running gollum from the command line, but there are some small exceptions. Below is a list of the keys you can use to set gollum's options when running it as a Rack app.
 
