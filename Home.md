@@ -1,5 +1,10 @@
 # Gollum
 
+You can run Gollum in a number of ways:
+
+1. By running the `gollum` command on the command line
+2. By [mounting gollum as a Rack app](https://github.com/gollum/gollum/wiki/Using-Gollum-with-Rack)
+
 ## Repo Structure
 
 A Gollum repository's contents are designed to be human editable. Page content
