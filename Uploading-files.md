@@ -1,3 +1,3 @@
 File uploads through Gollum's web interface can be enabled using the `--allow-uploads` flag. By default, all uploads are stored in the same `/uploads/` directory. By passing `--allow-uploads page` instead, uploads will be stored in the directory of the page you are currently editing. For example, if you are editing the page `/lotr/frodo.md` and upload the file `mordor.jpg`, it will be stored under `/lotr/mordor.jpg`.
 
-You can also upload (image) files by simply drag-and-dropping them into the editor's text area!
+You can also upload (image) files by simply drag-and-dropping them into the editor's text area (this goes for gollum's default editor, not for the live-preview mode)!
