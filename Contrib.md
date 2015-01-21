@@ -1,6 +1,6 @@
 # Openrc
 
-# Docker (?)
+# Docker
 
 ```
 $ cat > Dockerfile
