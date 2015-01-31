@@ -372,7 +372,7 @@ appropriately.
 
 ## Mathematical Equations
 
-Start gollum with the `--mathjax` flag. Read more about [MathJax](http://docs.mathjax.org/en/latest/index.html) on the web. Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-all` extension.
+Start gollum with the `--mathjax` flag. Read more about [MathJax](http://docs.mathjax.org/en/latest/index.html) on the web. Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-all` extension. You can also set your own mathjax configuration with the `--mathjax-config` flag.
 
 Inline math:
 
@@ -386,6 +386,8 @@ Display math:
 $$2^2$$
 \\\[2^2\\\]
 ```
+
+(Note that when using the Org-mode markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.)
 
 ## Sequence Diagrams
 
