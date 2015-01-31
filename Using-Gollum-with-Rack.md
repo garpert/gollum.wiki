@@ -31,7 +31,7 @@ The options available for the `:wiki_options` hash mostly correspond to the argu
     wiki_options[:allow_editing] = false # # Equivalent to --no-edit
     wiki_options[:live_preview] = true # Equivalent to --live-preview
     wiki_options[:allow_uploads] = true # Equivalent to --allow-uploads
-    wiki_options[:per_page_uploads] = true # Equivalent to --allow-uploads PAGE
+    wiki_options[:per_page_uploads] = true # When :allow_uploads is set, store uploads under a directory named after the page, as when using --allow-uploads page
     wiki_options[:mathjax] = true # Equivalent to --mathjax
     wiki_options[:mathjax_config] = source # Equivalent to --mathjax-config
     wiki_options[:user_icons] = source # Equivalent to --user-icons
