@@ -402,6 +402,24 @@ following syntax:
 
 You can replace the string "blue-modern" with any supported style.
 
+## PlantUML Diagrams
+
+It is possible to embed [PlantUML](http://plantuml.sourceforge.net/) diagrams in your wiki pages using the normal PlantUML syntax:
+
+    @startuml
+    Alice -> Bob: Authentication Request
+    Bob --> Alice: Authentication Response
+
+    Alice -> Bob: Another authentication Request
+    Alice <-- Bob: another authentication Response
+    @enduml
+
+You can embed any of the diagram types supported by PlantUML: sequence diagrams, case diagrams, class diagrams, activity diagrams, component diagrams, class diagrams, object diagrams and even wireframing diagrams.
+
+Notes:
+
+  - For wireframe diagrams you must use the *@startuml* tag followed by the *salt* keyword syntax. The new *@salt* syntax is not supported. See [link](http://plantuml.sourceforge.net/salt.html).
+  - You must install and configure your own [[PlantUML-Server]] to render these diagrams.
 
 ## Include other pages
 
