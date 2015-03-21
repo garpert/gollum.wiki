@@ -11,3 +11,11 @@ sudo yum group install "Development Tools"
 sudo yum install ruby ruby-devel libicu libicu-devel zlib zlib-devel git
 sudo gem install gollum
 ```
+
+# OS X 
+The following is what was necessary it get it working on at least one Snow Leopard machine.  Based on https://github.com/brianmario/charlock_holmes
+```
+brew install icu4c
+gem install charlock_holmes -- --with-icu-dir=/usr/local/opt/icu4c
+gem install gollum
+```
