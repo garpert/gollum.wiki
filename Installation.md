@@ -13,7 +13,7 @@ sudo gem install gollum
 ```
 
 # OS X 
-The following is what was necessary it get it working on at least one Snow Leopard machine.  Based on https://github.com/brianmario/charlock_holmes
+The following is what was necessary it get it working on at least one Snow Leopard machine.  (based on https://github.com/brianmario/charlock_holmes#homebrew )
 ```
 brew install icu4c
 gem install charlock_holmes -- --with-icu-dir=/usr/local/opt/icu4c
