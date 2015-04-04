@@ -24,7 +24,6 @@ The options available for the `:wiki_options` hash mostly correspond to the argu
     wiki_options[:js] = true # Equivalent to --js
     wiki_options[:template_dir] = path # Equivalent to --template-dir
     wiki_options[:page_file_dir] = path # Equivalent to --page-file-dir
-    wiki_options[:base_path] = path # Equivalent to --base-path
     wiki_options[:gollum_path] = path # Equivalent to --gollum-path
     wiki_options[:ref] = ref ## Equivalent to --ref
     wiki_options[:repo_is_bare] = true # Equivalent to --bare
@@ -40,3 +39,31 @@ The options available for the `:wiki_options` hash mostly correspond to the argu
     wiki_options[:h1_title] = true # Equivalent to --h1-title
 ```
 
+## The `--base-path` option
+
+The `--base-path` option has no equivalent in the options hash. This is because base path is implemented as a piece of middleware, which you will have to add to your `config.ru` manually. Here is the code for this middleware from `bin/gollum`:
+
+```ruby
+    require 'rack'
+
+    class MapGollum
+      def initialize base_path
+        @mg = Rack::Builder.new do
+          map '/' do
+            run Proc.new { [302, { 'Location' => "/#{base_path}" }, []] }
+          end
+
+          map "/#{base_path}" do
+            run Precious::App
+          end
+        end
+      end
+
+      def call(env)
+        @mg.call(env)
+      end
+    end
+    # Rack::Handler does not work with Ctrl + C. Use Rack::Server instead.
+    Rack::Server.new(:app => MapGollum.new(base_path), :Port => options['port'], :Host => options['bind']).start
+```
+**Please note:** when using this setup, the `run Precious::App` line from the example `config.ru` at the top of this page becomes superfluous.
