@@ -10,7 +10,7 @@ A rugged adapter is under development (contributors welcome!). Once this adapter
 
 # [RJGit](https://github.com/repotag/gollum-lib_rjgit_adapter)
 
-A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit), a JRuby wrapper library for JGit. The hope is that with this adapter, it will become possible to run gollum with JRuby. But don't hold your breath, there are still many obstacles standing in the way of this becoming reality.
+A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit), a JRuby wrapper library for JGit. With this adapter, it is possible to run gollum on JRuby.
 
 # Changing adapters
 
