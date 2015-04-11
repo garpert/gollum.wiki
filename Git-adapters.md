@@ -8,9 +8,9 @@ At present, gollum uses the grit-adapter by default. This adapter uses gitlab-gr
 
 A rugged adapter is under development (contributors welcome!). Once this adapter is fully functional, the plan is to make it the default adapter instead of the grit-adapter. Until then, using this adapter is at your own risk.
 
-# [RJGit](https://github.com/repotag/gollum-lib_rjgit_adapter)
+# [RJGit](https://github.com/repotag/gollum-lib_rjgit_adapter) (Java)
 
-A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit), a JRuby wrapper library for JGit. With this adapter, it is possible to run gollum on JRuby.
+A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit), a JRuby wrapper library for JGit. With this adapter, it is possible to run gollum on JRuby. The adapter passes all the tests for gollum and gollum-lib, but is new and therefore might well contain bugs. Please report them at the adapter's [issue tracker](https://github.com/repotag/gollum-lib_rjgit_adapter)!
 
 # Changing adapters
 
