@@ -30,4 +30,4 @@ The result of `<<ListArgs(a,b)>>` will be:
 
 ## User defined Macros
 
-If you have created any useful Macros yourself, please list them here or consider making a pull request to `gollum-lib`..
+If you have created any useful Macros yourself, please list them here or consider making a pull request to `gollum-lib`.
