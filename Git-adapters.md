@@ -12,6 +12,8 @@ A rugged adapter is under development (contributors welcome!). Once this adapter
 
 A third-party adapter is being developed that uses [RJGit](https://github.com/repotag/rjgit), a JRuby wrapper library for JGit. With this adapter, it is possible to run gollum on JRuby. The adapter passes all the tests for gollum and gollum-lib, but is new and therefore might well contain bugs. Please report them at the adapter's [issue tracker](https://github.com/repotag/gollum-lib_rjgit_adapter)!
 
+This adapter is the default when using jruby, so no further steps are necessary to get it running after doing `gem install gollum`.
+
 # Changing adapters
 
 Make sure your desired adapter is installed via `gem install`.
