@@ -19,3 +19,8 @@ brew install icu4c
 gem install charlock_holmes -- --with-icu-dir=/usr/local/opt/icu4c
 gem install gollum
 ```
+
+On 10.10 it seems there are some additional problems installing one dependency, [nokogiri](https://github.com/sparklemotion/nokogiri). See more [here](https://github.com/sparklemotion/nokogiri/issues/1235). Working fix seems to be
+```
+sudo gem install nokogiri -v '1.6.6.2' -- --use-system-libraries --with-xml2-include=/usr/include/libxml2 --with-xml2-lib=/usr/lib
+```
