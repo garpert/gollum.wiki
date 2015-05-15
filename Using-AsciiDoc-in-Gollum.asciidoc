@@ -1,0 +1,52 @@
+== Limit the formats to AsciiDoc
+
+Gollum supports several markup formats. When creating a new page, the author chooses the format in a dropdown on the page. If you wish to standardize on the AsciiDoc format, and a specific file extension for that format, then this can be specified in the `config.rb` file.
+
+The file extensions are specified in `Gollum::Markup.formats` and have the following format:
+ 
+ primary-extension => { markup-name, markup-file-extension-regex }
+
+The result of:
+
+ puts Gollum::Markup.formats.inspect
+ 
+is:
+
+----
+{ :markdown=>{:name=>"Markdown", :regexp=>/md|mkdn?|mdown|markdown/}
+, :textile=>{:name=>"Textile", :regexp=>/textile/}
+, :rdoc=>{:name=>"RDoc", :regexp=>/rdoc/}
+, :org=>{:name=>"Org-mode", :regexp=>/org/}
+, :creole=>{:name=>"Creole", :regexp=>/creole/}
+, :rest=>{:name=>"reStructuredText", :regexp=>/re?st(\.txt)?/}
+, :asciidoc=>{:name=>"AsciiDoc", :regexp=>/asciidoc/}
+, :mediawiki=>{:name=>"MediaWiki", :regexp=>/(media)?wiki/}
+, :pod=>{:name=>"Pod", :regexp=>/pod/}
+, :txt=>{:name=>"Plain Text", :regexp=>/txt/}
+}
+----
+
+To limit the formats to only AsciiDoc, with a default file extension of `.asc` use the following:
+
+[source,ruby]
+.config.rb
+----
+# first remove all markups:
+Gollum::Markup.formats.clear
+
+# and then define the AsciiDoc markup with asc as the primary extension:
+Gollum::Markup.formats[:asc] = {
+    :name => "AsciiDoc",
+    :regexp => /(?:asc|adoc|asciidoc)/
+}
+----
+
+== Using AsciiDoc directives
+
+There are two ways of using Gollum for AsciiDoc authoring:
+
+. You are using Gollum as a wiki, and AsciiDoc as the format for each page. Gollum is the only tool that renders the AsciiDoc files. You can use the Gollum macros as added functionality of your wiki.
+. You have standardized on AsciiDoc as your source format and are perhaps using a tool-chain to generate HTML, docbook or PDF output from this source. You are using Gollum as an alternative editor for the AsciiDoc sources. In this case it is imperative that you limit yourself to AsciiDoc syntax. I.e. you should not be using Gollum macros.
+
+The Asciidoc `include` directive is an example of where there is also a Gollum alternative. See #1010 for current limitations.
+
