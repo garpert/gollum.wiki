@@ -1,4 +1,4 @@
-# Gollum
+# Gollum!
 
 You can run Gollum in a number of ways:
 
