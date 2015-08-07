@@ -39,13 +39,22 @@ sudo gem install nokogiri -v '1.6.6.2' -- --use-system-libraries --with-xml2-inc
 
 ## Using MacPorts package manager
 
+Unless you're using Ruby implementation outside MacPorts, first install Ruby. Replace `<ruby-portname>` for the Ruby you wish to install and use (e.g. `ruby21` or `jruby`):
 ```
-# unless you're using Ruby implementation outside MacPorts, first install Ruby (e.g. `ruby21`):
 sudo port install ruby_select <ruby-portname>
-# then set the installed Ruby as default (invoking `ruby ...` will then use the installed Ruby):
+```
+
+Then set the installed Ruby as default so that commands like `ruby --version` can use it:
+```
 sudo port select --set ruby <ruby-portname>
-# then install gem compilation dependency:
+```
+
+Then install gem compilation dependency:
+```
 sudo port install icu
-# and finally, install gollum:
+```
+
+And finally, install gollum:
+```
 sudo gem install gollum
 ```
