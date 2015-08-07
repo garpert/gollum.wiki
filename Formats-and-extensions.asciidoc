@@ -2,7 +2,7 @@ Gollum supports several markup formats. When creating a new page, you can choose
 
 Also, Gollum has a predefined set of extensions for each markup, as can be seen by invoking `puts Gollum::Markup.formats.inspect`:
 
-```
+```ruby
 {
     # primary-extension => { markup-name, markup-file-extension-regex }
 
@@ -23,7 +23,7 @@ Only pages with one of the above extensions are rendered by Gollum.
 
 The following chapters will show how to customize this configuration. All of the provided examples can easily be combined.
 
-# Setting primary extension for a markup (e.g. AsciiDoc)
+## Setting primary extension for a markup (e.g. AsciiDoc)
 
 Start Gollum with the `--config` option and put the following into your `config.rb` file:
 
@@ -41,7 +41,7 @@ Gollum::Markup.formats[:asc] = {
 }
 ```
 
-# Customizing extensions bound to a markup (e.g. AsciiDoc)
+## Customizing extensions bound to a markup (e.g. AsciiDoc)
 
 Start Gollum with the `--config` option and put the following into your `config.rb` file:
 
@@ -53,7 +53,7 @@ Gollum::Page.send :remove_const, :FORMAT_NAMES if defined? Gollum::Page::FORMAT_
 Gollum::Markup.formats[:asciidoc][:regexp] = /(?:asciidoc|asc|adoc)/
 ```
 
-# Limiting supported formats (e.g. only to AsciiDoc)
+## Limiting supported formats (e.g. only to AsciiDoc)
 
 Start Gollum with the `--config` option and put the following into your `config.rb` file:
 
