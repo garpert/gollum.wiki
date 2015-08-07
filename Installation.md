@@ -39,11 +39,13 @@ sudo gem install nokogiri -v '1.6.6.2' -- --use-system-libraries --with-xml2-inc
 
 ## Using MacPorts package manager
 
-Unless you're using Ruby implementation outside MacPorts, first install Ruby:
+First install Ruby. Replace `<ruby-portname>` for the Ruby you wish to install and use (e.g. `ruby21` or `jruby`):
 ```
-# replace `<ruby-portname>` for the Ruby you wish to install and use (e.g. `ruby21` or `jruby`):
 sudo port install ruby_select <ruby-portname>
-# set the installed Ruby as default so that commands like `ruby --version` can use it:
+```
+
+Then set the installed Ruby as default so that commands like `ruby --version` can use it:
+```
 sudo port select --set ruby <ruby-portname>
 ```
 
