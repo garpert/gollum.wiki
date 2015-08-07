@@ -443,13 +443,33 @@ You may include other pages by using the following syntax, where _pagename_ is s
 
 ## Macros
 
-If you need other syntaxes, Gollum allows the use of special Macros, for example:
+Beside tags, Gollum provides another layer of its own markup - macros. The main differences are:
+* Tags are all predefined and can not be customized. Macros can be customized and you can even create your own.
+* Different syntax.
 
-    <<AllPages()>>
+### Default Macros
 
-See [[Macros]].
+**AllPages**  
+* Description: Prints a list of all wiki pages.
+* Syntax: `<<AllPages()>>`
+* Result (example): `<ul id="pages"><li>AllPagesMacroPage</li></ul>`
+
+### Custom Macros
+
+Each Macro must:
+
+1. Subclass the [abstract Macro class](https://github.com/gollum/gollum-lib).
+2. Override the `render` method.
+3. Be registered in Gollum. Therefore:
+    * either start Gollum with the `--config` option and put your custom Macro class in the `config.rb` file,
+    * or start Gollum via Rack and put your custom Macro class in the `config.ru` file.
+
+For example, look at the implementation of the [AllPages` Macro](https://github.com/gollum/gollum-lib/blob/master/lib/gollum-lib/macro/all_pages.rb).
+
+Notes:
+* If you have created a useful Macro, please consider making a pull request to [gollum-lib](https://github.com/gollum/gollum-lib).
+* If you have an idea for a useful Macro, please consider creating an issue for [gollum](https://github.com/gollum/gollum).
 
 ## Misc options
 
 * [[Uploading files]]
-* [[Configuring page titles|Page titles]]
