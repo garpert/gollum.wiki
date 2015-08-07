@@ -464,9 +464,9 @@ Each Macro must:
     * either start Gollum with the `--config` option and put your custom Macro class in the `config.rb` file,
     * or start Gollum via Rack and put your custom Macro class in the `config.ru` file.
 
-For example, look at the implementation of the [AllPages` Macro](https://github.com/gollum/gollum-lib/blob/master/lib/gollum-lib/macro/all_pages.rb).
+For example, look at the implementation of the [AllPages Macro](https://github.com/gollum/gollum-lib/blob/master/lib/gollum-lib/macro/all_pages.rb).
 
-Notes:
+**Notes:**
 * If you have created a useful Macro, please consider making a pull request to [gollum-lib](https://github.com/gollum/gollum-lib).
 * If you have an idea for a useful Macro, please consider creating an issue for [gollum](https://github.com/gollum/gollum).
 
