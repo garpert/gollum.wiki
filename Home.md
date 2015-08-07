@@ -72,22 +72,36 @@ be named `_Footer.ext` where the extension is one of the supported formats.
 Like sidebars, footers affect all pages in their directory and any
 subdirectories that do not have a footer file of their own.
 
-## Html Sanitization
+## HTML Sanitization
 
 For security and compatibility reasons Gollum wikis may not contain custom CSS
 or JavaScript. These tags will be stripped from the converted HTML. See
 `docs/sanitization.md` for more details on what tags and attributes are
 allowed.
 
-## Titles
+## Page titles
 
-The first defined `h1` will override the default header on a page. There are
-two ways to set a page title. The metadata syntax:
+By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
 
-    <!-- --- title: New Title -->
+**Custom titles #1: CLI**
+If you start Gollum with the `--h1-title` option, then the first `<h1>` header on the page will be used. So, for example, this markdown page:
 
-The first `h1` tag can be set to always override the page title, without
-needing to use the metadata syntax. Start gollum with the `--h1-title` flag.
+```markdown
+# This is my title
+# This is the first h1 that will be displayed
+```
+
+will be rendered with the `This is my title` page title. The first header rendered in the page's text will be `This is the first h1 that will be displayed`.
+
+This option overrides the metadata syntax.
+
+**Custom titles #2: page metadata**
+The syntax:
+```
+<!-- --- title: New Title -->
+```
+
+Note that the metadata must be the first piece of text of the page.
 
 ## Bracket Tags
 
