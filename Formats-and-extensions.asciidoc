@@ -21,7 +21,7 @@ All of the above can be displayed by invoking `puts Gollum::Markup.formats.inspe
 
 Only pages with one of the above extensions are rendered by Gollum.
 
-The following chapters will show how to customize this configuration. All of the provided examples can easily be combined.
+The following chapters will show how to customize this configuration. All of the provided examples can easily be combined. In case you're starting Gollum via Rack, simply ignore the `--config` and `config.rb` remarks.
 
 ## Setting primary extension for a markup (e.g. AsciiDoc)
 
