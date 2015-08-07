@@ -1,24 +1,3 @@
-# Openrc
-
-# Docker
-
-```
-$ cat > Dockerfile
-FROM ruby
-RUN apt-get -y update && apt-get -y install libicu-dev
-RUN gem install gollum
-RUN gem install redcarpet org-ruby 
-VOLUME /wiki
-WORKDIR /wiki
-CMD ["gollum", "--port", 80]
-EXPOSE 80
-^Z
-$ docker build -t gollum . 
-...
-$ docker run -v `pwd`:/wiki -p 80:80 gollum
-...
-```
-
 # Systemd
 If you have any questions, feel free to ping @tuftedocelot on Github or shoot an email to tuftedocelot@fastmail.fm
 
@@ -31,11 +10,7 @@ The `ExecStart=` line names the location of the gollum executable and specifies 
 Alternatively, gollum can be made to run in a user session rather than as a user. To achieve this:
 
 1. Remove the `User=%i` line from `gollum@.service`
-
 2. Rename `gollum@.service` to `gollum.service`.
-
 3. Create a folder `mkdir -p ~/.config/systemd/user/` and copy `gollum.service` to there.
-
 4. Edit `gollum.service` as needed (location of gollum bin, extra arguments, etc)
-
 5. Start the user service via `systemctl --user start gollum`
