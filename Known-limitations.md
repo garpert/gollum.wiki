@@ -8,3 +8,16 @@ There are two ways of using AsciiDoc documents with Gollum:
 The Asciidoc `include` directive is an example of where there is also a Gollum alternative. See #1010 for current limitations.
 
 **TODO**: many many more limitations across different formats and not only that.
+
+# ReST include directive
+
+For example,
+
+```
+.. code-block:: bash
+    :include: src/sample.rb
+```
+
+will not work because Gollum's philosophy at the moment is to provide its own facilities for things like this. In this very case, Gollum provides its own [include directive](https://github.com/gollum/gollum/wiki#include-other-pages).
+
+# TODO: more and more limitations
