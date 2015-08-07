@@ -1,42 +1,72 @@
-# Limit the formats to AsciiDoc
+Gollum supports several markup formats. When creating a new page, you can choose the target markup via a dropdown. This directly determines the new page's file extension - primary extension for the given markup is used.
 
-Gollum supports several markup formats. When creating a new page, the author chooses the format in a dropdown on the page. If you wish to standardize on the AsciiDoc format, and a specific file extension for that format, then this can be specified in the `config.rb` file.
+Also, Gollum has a predefined set of extensions for each markup, as can be seen by invoking `puts Gollum::Markup.formats.inspect`:
 
-The file extensions are specified in `Gollum::Markup.formats` and have the following format:
- 
- primary-extension => { markup-name, markup-file-extension-regex }
+```
+{
+    # primary-extension => { markup-name, markup-file-extension-regex }
 
-The result of:
-
- puts Gollum::Markup.formats.inspect
- 
-is:
-
-----
-{ :markdown=>{:name=>"Markdown", :regexp=>/md|mkdn?|mdown|markdown/}
-, :textile=>{:name=>"Textile", :regexp=>/textile/}
-, :rdoc=>{:name=>"RDoc", :regexp=>/rdoc/}
-, :org=>{:name=>"Org-mode", :regexp=>/org/}
-, :creole=>{:name=>"Creole", :regexp=>/creole/}
-, :rest=>{:name=>"reStructuredText", :regexp=>/re?st(\.txt)?/}
-, :asciidoc=>{:name=>"AsciiDoc", :regexp=>/asciidoc/}
-, :mediawiki=>{:name=>"MediaWiki", :regexp=>/(media)?wiki/}
-, :pod=>{:name=>"Pod", :regexp=>/pod/}
-, :txt=>{:name=>"Plain Text", :regexp=>/txt/}
+    :markdown => { :name => "Markdown", :regexp => /md|mkdn?|mdown|markdown/ },
+    :textile => { :name => "Textile", :regexp => /textile/ },
+    :rdoc => { :name => "RDoc", :regexp => /rdoc/ },
+    :org => { :name => "Org-mode", :regexp => /org/ },
+    :creole => { :name => "Creole", :regexp => /creole/ },
+    :rest => { :name => "reStructuredText", :regexp => /re?st(\.txt)?/ },
+    :asciidoc => { :name => "AsciiDoc", :regexp => /asciidoc/ },
+    :mediawiki => { :name => "MediaWiki", :regexp => /(media)?wiki/ },
+    :pod => { :name => "Pod", :regexp => /pod/ },
+    :txt => { :name => "Plain Text", :regexp => /txt/ }
 }
-----
+```
 
-To limit the formats to only AsciiDoc, with a default file extension of `.asc` use the following:
+Only pages with one of the above extensions are rendered by Gollum.
 
-[source,ruby]
-.config.rb
-----
+The following chapters will show how to customize this configuration. All of the provided examples can easily be combined.
+
+# Setting primary extension for a markup (e.g. AsciiDoc)
+
+Start Gollum with the `--config` option and put the following into your `config.rb` file:
+
+```ruby
+# always include this:
+Gollum::Page.send :remove_const, :FORMAT_NAMES if defined? Gollum::Page::FORMAT_NAMES
+
+# remove the original AsciiDoc binding:
+Gollum::Markup.formats.delete(:asciidoc)
+
+# and define your own (".asc" is the new primary extension):
+Gollum::Markup.formats[:asc] = {
+    :name => "AsciiDoc",
+    :regexp => /asciidoc/
+}
+```
+
+# Customizing extensions bound to a markup (e.g. AsciiDoc)
+
+Start Gollum with the `--config` option and put the following into your `config.rb` file:
+
+```ruby
+# always include this:
+Gollum::Page.send :remove_const, :FORMAT_NAMES if defined? Gollum::Page::FORMAT_NAMES
+
+# and define your own (the new set of extensions will also include `.asc` and `.adoc`):
+Gollum::Markup.formats[:asciidoc][:regexp] = /(?:asciidoc|asc|adoc)/
+```
+
+# Limiting supported formats (e.g. only to AsciiDoc)
+
+Start Gollum with the `--config` option and put the following into your `config.rb` file:
+
+```ruby
+# always include this:
+Gollum::Page.send :remove_const, :FORMAT_NAMES if defined? Gollum::Page::FORMAT_NAMES
+
 # first remove all markups:
 Gollum::Markup.formats.clear
 
-# and then define the AsciiDoc markup with asc as the primary extension:
-Gollum::Markup.formats[:asc] = {
+# and then define the sole markup to be supported:
+Gollum::Markup.formats[:asciidoc] = {
     :name => "AsciiDoc",
-    :regexp => /(?:asc|adoc|asciidoc)/
+    :regexp => /asciidoc/
 }
-----
+```
