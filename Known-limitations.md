@@ -1,4 +1,4 @@
-# Using AsciiDoc directives
+# AsciiDoc directives
 
 There are two ways of using AsciiDoc documents with Gollum:
 
