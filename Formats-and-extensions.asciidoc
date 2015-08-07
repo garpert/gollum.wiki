@@ -1,6 +1,6 @@
-Gollum supports several markup formats. When creating a new page, you can choose the target markup via a dropdown. This directly determines the new page's file extension - primary extension for the given markup is used.
+Gollum supports several markup formats. When creating a new page, you can choose the target markup via a dropdown. This directly determines the new page's file extension (primary extension for the given markup). Also, Gollum has a predefined set of extensions for each markup.
 
-Also, Gollum has a predefined set of extensions for each markup, as can be seen by invoking `puts Gollum::Markup.formats.inspect`:
+All of the above can be displayed by invoking `puts Gollum::Markup.formats.inspect` in the context of Gollum:
 
 ```ruby
 {
@@ -49,7 +49,7 @@ Start Gollum with the `--config` option and put the following into your `config.
 # always include this:
 Gollum::Page.send :remove_const, :FORMAT_NAMES if defined? Gollum::Page::FORMAT_NAMES
 
-# and define your own (the new set of extensions will also include `.asc` and `.adoc`):
+# bind your own extension regex (the new set of extensions will also include `.asc` and `.adoc`):
 Gollum::Markup.formats[:asciidoc][:regexp] = /(?:asciidoc|asc|adoc)/
 ```
 
