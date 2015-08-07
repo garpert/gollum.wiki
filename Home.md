@@ -83,7 +83,7 @@ allowed.
 
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
 
-**Custom titles #1: CLI**
+**Custom titles #1: CLI**  
 If you start Gollum with the `--h1-title` option, then the first `<h1>` header on the page will be used. So, for example, this markdown page:
 
 ```markdown
@@ -95,7 +95,7 @@ will be rendered with the `This is my title` page title. The first header render
 
 This option overrides the metadata syntax.
 
-**Custom titles #2: page metadata**
+**Custom titles #2: page metadata**  
 The syntax:
 ```
 <!-- --- title: New Title -->
