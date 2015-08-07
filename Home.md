@@ -469,7 +469,3 @@ For example, look at the implementation of the [AllPages Macro](https://github.c
 **Notes:**
 * If you have created a useful Macro, please consider making a pull request to [gollum-lib](https://github.com/gollum/gollum-lib).
 * If you have an idea for a useful Macro, please consider creating an issue for [gollum](https://github.com/gollum/gollum).
-
-## Misc options
-
-* [[Uploading files]]
