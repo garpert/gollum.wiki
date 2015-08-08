@@ -1,4 +1,4 @@
-# Install local PlantUML server
+## Install local PlantUML server
 
 These instructions have been tested on Debian Jessie and Ubuntu 14.04 LTS distributions.
 ```
@@ -15,7 +15,7 @@ mvn jetty:run
 
 The server will then be available on *http://localhost:8080/plantuml*. 
 
-# Run PlantUML on a server
+## Run PlantUML on a server
 
 These instructions are to run PlantUML using the default Jetty server on Ubuntu Server:
 ```
@@ -31,7 +31,7 @@ sudo service restart jetty
 
 After restarting Jetty the application will be running on the server port 8080. You can change the port and other parameters in the */etc/default/jetty* file.
 
-# Configuring gollum-lib
+## Configuring gollum-lib
 
 If you have a remote PlantUML server and want gollum-lib to use that server for rendering diagrams you can set the server URL using the following snippet after requiring gollum-lib:
 ```ruby
