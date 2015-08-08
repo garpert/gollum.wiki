@@ -168,11 +168,10 @@ Indentation:
 ## Fenced code blocks (Kramdown style)
 
 Naturally, all pages can benefit from this syntax. Example:
-```
-~~~~~~~~
-Here comes some code.
-~~~~~~~~
-```
+
+    ~~~~~~~~
+    Here comes some code.
+    ~~~~~~~~
 
 The block must be enclosed with three or more tildes (~).
 
