@@ -1,32 +1,12 @@
-## Sidebar Files
+## SUBPAGES
 
-Sidebar files allow you to add a simple sidebar to your wiki. Sidebar files
-are named `_Sidebar.ext` where the extension is one of the supported formats.
-Sidebars affect all pages in their directory and any subdirectories that do not
-have a sidebar file of their own.
+Gollum allows you to add a header, sidebar and footer to pages. They will most probably be shared among several pages. Subpages affect all pages in their directory and any subdirectories that do not have a subpage of their own.
 
-## Header Files
+1. Header files are named `_Header.ext`, where `ext` is one of the supported formats' extensions.
+2. Sidebar files are named `_Sidebar.ext`, where `ext` is one of the supported formats' extensions.
+3. Footer files are named `_Footer.ext`, where `ext` is one of the supported formats' extensions.
 
-Header files allow you to add a simple header to your wiki. Header files must
-be named `_Header.ext` where the extension is one of the supported formats.
-Like sidebars, headers affect all pages in their directory and any
-subdirectories that do not have a header file of their own.
-
-## Footer Files
-
-Footer files allow you to add a simple footer to your wiki. Footer files must
-be named `_Footer.ext` where the extension is one of the supported formats.
-Like sidebars, footers affect all pages in their directory and any
-subdirectories that do not have a footer file of their own.
-
-## HTML Sanitization
-
-For security and compatibility reasons Gollum wikis may not contain custom CSS
-or JavaScript. These tags will be stripped from the converted HTML. See
-`docs/sanitization.md` for more details on what tags and attributes are
-allowed.
-
-## Page titles
+## PAGE TITLES
 
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
 
@@ -50,166 +30,62 @@ The syntax:
 
 Note that the metadata must be the first piece of text of the page.
 
-## Bracket Tags
+## TAGS
 
-A variety of Gollum tags use a double bracket syntax. For example:
-
+Gollum's tags have been made to resemble the tags of other markups, especially MediaWiki. The basic syntax is:
 ```
-[[Link]]
-```
-
-Some tags will accept attributes which are separated by pipe symbols. For
-example:
-
-```
-[[Link|Page Title]]
+[[tag]]
 ```
 
-In all cases, the first thing in the link is what is displayed on the page.
-So, if the tag is an internal wiki link, the first thing in the tag will be
-the link text displayed on the page. If the tag is an embedded image, the
-first thing in the tag will be a path to an image file. Use this trick to
-easily remember which order things should appear in tags.
+Some tags will accept attributes which are separated by pipe symbols. Some attributes must precede the tag and some must follow it:
+* `[[prefix-attribute|tag]]`
+* `[[tag|suffix-attribute]]`
 
-Some formats, such as MediaWiki, support the opposite syntax:
+### Link tag
 
-```
-[[Page Title|Link]]
-```
+The link tag creates a clickable link to a resource. It has two forms:
+* `[[linked-resource]]` - the created link's text will be equal to the resource's text
+* `[[link-text|linked-resource]]` - the created link's text will be `link-text`
 
-## Page Links
+#### Linking external resources
 
-To link to another Gollum wiki page, use the Gollum Page Link Tag.
+**Examples:**
+* `[[http://example.com]]`
+* `[[link-text|http://example.com/pdfs/gollum.pdf]]`
 
-```
-[[Frodo Baggins]]
-```
+Allowed URL protocols are listed [here](https://github.com/gollum/gollum/wiki/Security#allowed-url-protocols).
 
-The above tag will create a link to the corresponding page file named
-`Frodo-Baggins.ext` where `ext` may be any of the allowed extension types. The
-conversion is as follows:
+#### Linking internal files (not images or pages)
 
-1. Replace any spaces (U+0020) with dashes (U+002D)
-2. Replace any slashes (U+002F) with dashes (U+002D)
+Identical to linking external resources, but the URLs must be paths:
+* Either a relative path, e.g. `docs/diagram.png`. Relative paths point to a file relative to the page, where the link is defined. They must **not** be prefixed with a slash.
+* Or an absolute path, e.g. `/docs/diagram.png`. Absolute paths point to a file relative to Gollum repository's root. They must be prefixed with a slash.
 
-If you'd like the link text to be something that doesn't map directly to the
-page name, you can specify the actual page name after a pipe:
+#### Linking internal images
 
-```
-[[Frodo|Frodo Baggins]]
-```
+Identical to linking internal files, but also supports several special attributes:
 
-The above tag will link to `Frodo-Baggins.ext` using "Frodo" as the link text.
+1. `[[image-url|alt=text]]`
+    * Text to display when the image is not found.
+2. `[[image-url|frame]]`
+    * Tells Gollum to place the image in an `<iframe>`.
+3. `[[image-url|align=position]]`
+    * Tells Gollum to align the image in the given way. Position can be `left`, `center`, and `right`. Default: `left`.
+4. `[[image-url|float]]`
+    * Tells Gollum to float the image so that the text flows around it. This option can not be used with the `align=center` option. When floating is enabled and alignment is not specified, `align=left` is applied.
+5. `[[image-url|height=value]]`
+    * Set maximum height for the image. Values must be specified either with `px` or `em` unit.
+6. `[[image-url|width=value]]`
+    * Set maximum width for the image. Values must be specified either with `px` or `em` unit.
 
-The page file may exist anywhere in the directory structure of the repository.
-Gollum does a breadth first search and uses the first match that it finds.
+All of these attributes can be combined together simply by separating them with pipes.
 
-Here are a few more examples:
+Special behaviour:
 
-```
-[[J. R. R. Tolkien]] -> J.-R.-R.-Tolkien.ext
-[[Movies / The Hobbit]] -> Movies---The-Hobbit.ext
-[[モルドール]] -> モルドール.ext
-```
+1. `[[image-url|frame|alt=text]]`
+    * Tells Gollum to place the image in an `<iframe>` and uses the `alt`'s text as its caption.
 
-## External Links
-
-As a convenience, simple external links can be placed within brackets and they
-will be linked to the given URL with the URL as the link text. For example:
-
-```text
-[[http://example.com]]
-```
-
-External links must begin with either "http://" or "https://". If you need
-something more flexible, you can resort to the link syntax in the page's
-underlying markup format.
-
-
-## Absolute vs. Relative vs. External path
-
-For Gollum tags that operate on static files (images, PDFs, etc), the paths
-may be referenced as either relative, absolute, or external. Relative paths
-point to a static file relative to the page file within the directory
-structure of the Gollum repo (even though after conversion, all page files
-appear to be top level). These paths are NOT prefixed with a slash. For
-example:
-
-    gollum.pdf
-    docs/diagram.png
-
-Absolute paths point to a static file relative to the Gollum repo's
-root, regardless of where the page file is stored within the directory
-structure. These paths ARE prefixed with a slash. For example:
-
-    /pdfs/gollum.pdf
-    /docs/diagram.png
-
-External paths are full URLs. An external path must begin with either
-"http://" or "https://". For example:
-
-    http://example.com/pdfs/gollum.pdf
-    http://example.com/images/diagram.png
-
-All of the examples in this README use relative paths, but you may use
-whatever works best in your situation.
-
-
-## File Links
-
-To link to static files that are contained in the Gollum repository you should
-use the Gollum File Link Tag.
-
-```
-[[Gollum|gollum.pdf]]
-```
-
-The first part of the tag is the link text. The path to the file appears after
-the pipe.
-
-
-## Images
-
-To display images that are contained in the Gollum repository you should use
-the Gollum Image Tag. This will display the actual image on the page.
-
-```
-[[gollum.png]]
-```
-
-In addition to the simple format, there are a variety of options that you
-can specify between pipe delimiters.
-
-To specify alt text, use the `alt=` option. Default is no alt text.
-
-```
-[[gollum.png|alt=Gollum and his precious wiki]]
-```
-
-To place the image in a frame, use the `frame` option. When combined with the
-`alt=` option, the alt text will be used as a caption as well. Default is no
-frame.
-
-```
-[[gollum.png|frame|alt=Gollum and his precious wiki]]
-```
-
-To specify the alignment of the image on the page, use the `align=` option.
-Possible values are `left`, `center`, and `right`. Default is `left`.
-
-```
-[[gollum.png|align=center]]
-```
-
-To float an image so that text flows around it, use the `float` option. When
-`float` is specified, only `left` and `right` are valid `align` options.
-Default is not floating. When floating is activated but no alignment is
-specified, default alignment is `left`.
-
-```
-[[gollum.png|float]]
-```
-
+**TODO:**
 By default text will fill up all the space around the image. To control how
 much should show up use this tag to stop and start a new block so that
 additional content doesn't fill in.
@@ -218,178 +94,161 @@ additional content doesn't fill in.
 [[_]]
 ```
 
-To specify a max-width, use the `width=` option. Units must be specified in
-either `px` or `em`.
+#### Linking internal pages
+
+The following tag will create a link to another Gollum page:
 
 ```
-[[gollum.png|width=400px]]
+[[cannonical-page-filename]]
 ```
 
-To specify a max-height, use the `height=` option. Units must be specified in
-either `px` or `em`.
+Cannonical page filename is the page's filename, but after applying these rules:
+* Extension is tossed away.
+* Spaces (U+0020) are replaced with dashes (U+002D).
+* Forward slashes (U+002F) are replaced with dashes (U+002D).
 
+**Examples:**
+* `[[J. R. R. Tolkien]]` will reference the `J.-R.-R.-Tolkien.ext` page
+* `[[Movies / The Hobbit]]` will reference the `Movies---The-Hobbit.ext` page
+* `[[モルドール]]` will reference the `モルドール` page
+
+The referenced page may exist anywhere in the git repository. Gollum will search for it and link the first such page that it finds.
+
+### Include tag
+
+As opposed to the link tag, this one is dedicated to pages (not files), has a special syntax and includes a page into another, rather than linking it:
 ```
-[[gollum.png|height=300px]]
-```
-
-Any of these options may be composed together by simply separating them with
-pipes.
-
-
-## Escaping Gollum Tags
-
-If you need the literal text of a wiki or static link to show up in your final
-wiki page, simply preface the link with a single quote (like in LISP):
-
-```
-''[[Page Link]]
-''[[File Link|file.pdf]]
-''[[image.jpg]]
+[[include:cannonical-page-filename]]
 ```
 
-This is useful for writing about the link syntax in your wiki pages.
+### Table-of-contents (TOC) tag
 
-## Table Of Contents
-
-Gollum has a special tag to insert a table of contents (new in v2.1)
-
+Gollum provides a special tag to embed table of contents into a page:
 ```
 [[_TOC_]]
 ```
 
-This tag is case sensitive, use all upper case.  The TOC tag can be inserted
-into the `_Header`, `_Footer` or `_Sidebar` files too.
+**Notes:**
+* It is case sensitive, so always use uppercase.
+* It can also be inserted subpages.
+* There is also a global TOC setting (disabled by default) that forces TOC into every page. Simply add the following line to your [configuration file](https://github.com/gollum/gollum#config-file):  
+    ```ruby
+    Precious::App.set(:wiki_options, { :universal_toc => true })
+    ```
+    
+### Escaping tags
 
-There is also a wiki option `:universal_toc` which will display a
-table of contents at the top of all your wiki pages if it is enabled.
-The `:universal_toc` is not enabled by default.  To set the option,
-add the option to the `:wiki_options` hash before starting the
-frontend app:
-
-```ruby
-Precious::App.set(:wiki_options, {:universal_toc => true})
+In case a tag needs to be displayed on a page literally, preface the tag with a single quote:
+```
+'[[tag]]
 ```
 
-## Syntax Highlighting
+## CODE BLOCKS
 
-In page files you can get automatic syntax highlighting for a wide range of
-languages (courtesy of [Rouge](https://github.com/jayferd/rouge) or [Pygments](https://rubygems.org/gems/pygments.rb) if it is installed) in two ways. Note that these code blocks are a gollum-wide feature that is present in every markup, in addition to each markup's own way of defining code blocks.
+### Fenced code blocks (GitHub style)
 
-**TODO:** Pygments and:
-- Python 2.5+ (2.7.3 recommended)
+Naturally, all pages can benefit from this syntax. Example:
+```
+def foo
+    puts 'bar'
+end
+```
 
-### Backticks
+The block must be enclosed with three backticks.
 
-Use the following syntax:
+Indentation:
+* The opening backticks can be indented arbitrarily.
+* The block's content should be indented at the same level as the opening backticks. If it is indented with an additional two spaces or one tab, they will be ignored (this makes the blocks easier to read in plaintext).
+* The ending backticks must be indented at the same level as the opening backticks.
+
+### Fenced code blocks (Kramdown style)
+
+Naturally, all pages can benefit from this syntax. Example:
+```
+~~~~~~~~
+Here comes some code.
+~~~~~~~~
+```
+
+The block must be enclosed with three or more tildes (~).
+
+### Syntax highlighted code blocks
+
+This is an extension to GitHub-style code blocks. Naturally, all pages can benefit from this syntax. Example:
 
     ```ruby
-      def foo
+    def foo
         puts 'bar'
-      end
+    end
     ```
 
-The block must start with three backticks, at the beginning of a line or
-indented with any number of spaces or tabs.
-After that comes the name of the language that is contained by the
-block. The language must be one of the `short name` lexer strings supported by
-Pygments. See the [list of lexers](http://pygments.org/docs/lexers/) for valid
-options.
+**TODO:** verify and update this + maybe it's time to recap (https://rubygems.org/search?utf8=%E2%9C%93&query=pygments)
 
-The block contents should be indented at the same level than the opening backticks.
-If the block contents are indented with an additional two spaces or one tab,
-then that whitespace will be ignored (this makes the blocks easier to read in plaintext).
+As you can see, the code's language/markup is defined next to the opening backticks. There are a variety of languages/markups to use and they depend on which syntax highlighter is currently used in Gollum:
+* [Rouge](https://github.com/jayferd/rouge)
+    * This is the default, unless Python and [Pygments](https://rubygems.org/gems/pygments.rb) is installed in your system. Then, Pygments have more priority.
+    * [Language list for Rouge](https://github.com/jneen/rouge/wiki/List-of-supported-languages-and-lexers).
+* [Pygments](https://rubygems.org/gems/pygments.rb)
+    * Requires Python 2.5+ (2.7.x is recommended).
+    * [Language list for Pygments](http://pygments.org/docs/lexers/).
 
-The block must end with three backticks indented at the same level than the opening
-backticks.
+Additionally, you can syntax highlight a file from your repository. Naturally, when the file is updated and the page refreshed in browser, the code snippet is updated as well:
+    
+    ```ruby:/lib/gollum/app.rb```
 
-### Tildes
+In this case, the `/lib/gollum/app.rb` file will be included in the page, and syntax highlighted.
 
-[Kramdown-style](http://kramdown.gettalong.org/syntax.html#fenced-code-blocks). Use:
+## MATHEMATICS
 
-    ~~~~~~~~
-    Here comes some code.
-    ~~~~~~~~
+To enable mathematical expressions in Gollum, start it with the `--mathjax` option. We recommend [this page](http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference) to learn about the syntax.
 
-The starting line needs to begin with three or more tilde characters (~) and the closing line needs to have at least the number of tildes the starting line has.
-
-### GitHub Syntax Highlighting
-
-As an extra feature, you can syntax highlight a file from your repository, allowing
-you keep some of your sample code in the main repository. The code-snippet is
-updated when the wiki is rebuilt. You include GitHub code like this:
-
-    ```html:github:gollum/gollum/master/test/file_view/1_file.txt```
-
-
-This will make the builder look at the **gollum user**, in the **gollum project**,
-in the **master branch**, at path **test/file_view/1_file.txt**. It will be
-rewritten to:
-
-    ```html
-    <ol class="tree">
-      <li class="file"><a href="0">0</a></li>
-    </ol>
+Small examples:
+* Inline math:  
+    ```
+    \\\(2^2\\\)
+    ```
+* Display math:
+    ```text
+    $$2^2$$
+    \\\[2^2\\\]
     ```
 
-Which will be parsed as HTML code during the Pygments run, and thereby coloured
-appropriately.
+By default, Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-all` extension. You can also set your own mathjax configuration with the `--mathjax-config` option.
 
-## Mathematical Equations
+**Notes:**
+* When using the `Org-mode` markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.
 
-Start gollum with the `--mathjax` flag. Read more about [MathJax](http://docs.mathjax.org/en/latest/index.html) on the web. Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-all` extension. You can also set your own mathjax configuration with the `--mathjax-config` flag.
+## DIAGRAMS
 
-Inline math:
+### Sequence diagrams
 
-```text
-\\\(2^2\\\)
+Gollum can render sequence diagrams from source on a page. Courtesy of [WebSequenceDiagrams](http://www.websequencediagrams.com). For example:
+```
+{{{{{{ blue-modern
+    alice->bob: Test
+    bob->alice: Test response
+}}}}}}
 ```
 
-Display math:
+You can replace the `blue-modern` style with any other supported style. Open the link above to discover what styles are available.
 
-```text
-$$2^2$$
-\\\[2^2\\\]
+### PlantUML diagrams
+
+If you install and configure your own [PlantUML server](https://github.com/gollum/gollum/wiki/Custom-PlantUML-Server), Gollum can render PlantUML diagrams from source on a page. Courtesy of [PlantUML](http://plantuml.sourceforge.net/). For example:
+```
+@startuml
+Alice -> Bob: Authentication Request
+Bob --> Alice: Authentication Response
+
+Alice -> Bob: Another authentication Request
+Alice <-- Bob: another authentication Response
+@enduml
 ```
 
-(Note that when using the Org-mode markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.)
+You can embed any of the diagram types supported by PlantUML: sequence diagrams, case diagrams, class diagrams, activity diagrams, component diagrams, object diagrams and even wireframe diagrams.
 
-## Sequence Diagrams
-
-You may embed sequence diagrams into your wiki page (rendered by
-[WebSequenceDiagrams](http://www.websequencediagrams.com) by using the
-following syntax:
-
-    {{{{{{ blue-modern
-      alice->bob: Test
-      bob->alice: Test response
-    }}}}}}
-
-You can replace the string "blue-modern" with any supported style.
-
-## PlantUML Diagrams
-
-It is possible to embed [PlantUML](http://plantuml.sourceforge.net/) diagrams in your wiki pages using the normal PlantUML syntax:
-
-    @startuml
-    Alice -> Bob: Authentication Request
-    Bob --> Alice: Authentication Response
-
-    Alice -> Bob: Another authentication Request
-    Alice <-- Bob: another authentication Response
-    @enduml
-
-You can embed any of the diagram types supported by PlantUML: sequence diagrams, case diagrams, class diagrams, activity diagrams, component diagrams, class diagrams, object diagrams and even wireframing diagrams.
-
-Notes:
-
-  - For wireframe diagrams you must use the *@startuml* tag followed by the *salt* keyword syntax. The new *@salt* syntax is not supported. See [link](http://plantuml.sourceforge.net/salt.html).
-  - You must install and configure your own [[PlantUML-Server]] to render these diagrams.
-
-## Include other pages
-
-You may include other pages by using the following syntax, where _pagename_ is specified exactly like a link.  But instead of a link, gollum will copy in the page's contents:
-
-    [[include:pagename]]
+**Notes:**
+* For wireframe diagrams, you must use the `*@startuml*` tag followed by the `*salt*` keyword syntax. The new `*@salt*` syntax is not supported. See [link](http://plantuml.sourceforge.net/salt.html).
 
 ## Macros
 
@@ -419,3 +278,10 @@ For example, look at the implementation of the [AllPages Macro](https://github.c
 **Notes:**
 * If you have created a useful Macro, please consider making a pull request to [gollum-lib](https://github.com/gollum/gollum-lib).
 * If you have an idea for a useful Macro, please consider creating an issue for [gollum](https://github.com/gollum/gollum).
+
+## HTML Sanitization
+
+For security and compatibility reasons Gollum wikis may not contain custom CSS
+or JavaScript. These tags will be stripped from the converted HTML. See
+`docs/sanitization.md` for more details on what tags and attributes are
+allowed.
