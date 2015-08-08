@@ -10,7 +10,8 @@ Gollum allows you to add a header, sidebar and footer to pages. They will most p
 
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
 
-**Custom titles #1: CLI**  
+## Custom titles via CLI
+
 If you start Gollum with the `--h1-title` option, then the first `<h1>` header on the page will be used. So, for example, this markdown page:
 
 ```markdown
@@ -22,7 +23,8 @@ will be rendered with the `This is my title` page title. The first header render
 
 This option overrides the metadata syntax.
 
-**Custom titles #2: page metadata**  
+## Custom titles via the metadata syntax
+
 The syntax:
 ```
 <!-- --- title: New Title -->
@@ -84,12 +86,12 @@ Identical to linking internal files, but also supports several special attribute
 
 All of these attributes can be combined together simply by separating them with pipes.
 
-Special behaviour:
+**Special behaviour:**
 
 1. `[[image-url|frame|alt=text]]`
     * Tells Gollum to place the image in an `<iframe>` and uses the `alt`'s text as its caption.
 
-**TODO:**
+**TODO:**  
 By default text will fill up all the space around the image. To control how
 much should show up use this tag to stop and start a new block so that
 additional content doesn't fill in.
@@ -111,7 +113,7 @@ Cannonical page filename is the page's filename, but after applying these rules:
 * Spaces (U+0020) are replaced with dashes (U+002D).
 * Forward slashes (U+002F) are replaced with dashes (U+002D).
 
-Examples:
+**Examples:**
 * `[[J. R. R. Tolkien]]` will reference the `J.-R.-R.-Tolkien.ext` page
 * `[[Movies / The Hobbit]]` will reference the `Movies---The-Hobbit.ext` page
 * `[[モルドール]]` will reference the `モルドール` page
@@ -132,7 +134,7 @@ Gollum provides a special tag to embed table of contents into a page:
 [[_TOC_]]
 ```
 
-Notes:
+**Notes:**
 * It is case sensitive, so always use uppercase.
 * It can also be inserted subpages.
 * There is also a global TOC setting (disabled by default) that forces TOC into every page. Simply add the following line to your [configuration file](https://github.com/gollum/gollum#config-file):  
@@ -160,7 +162,7 @@ end
 
 The block must be enclosed with three backticks.
 
-Indentation:
+**Indentation:**
 * The opening backticks can be indented arbitrarily.
 * The block's content should be indented at the same level as the opening backticks. If it is indented with an additional two spaces or one tab, they will be ignored (this makes the blocks easier to read in plaintext).
 * The ending backticks must be indented at the same level as the opening backticks.
@@ -205,12 +207,12 @@ In this case, the `/lib/gollum/app.rb` file will be included in the page, and sy
 
 To enable mathematical expressions in Gollum, start it with the `--mathjax` option. We recommend [this page](http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference) to learn about the syntax.
 
-Small examples:
+**Examples:**
 * Inline math:  
     ```
     \\\(2^2\\\)
     ```
-* Display math:
+* Display math:  
     ```text
     $$2^2$$
     \\\[2^2\\\]
