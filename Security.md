@@ -1,3 +1,7 @@
+# CUSTOM CSS/JS & MATHJAX CONFIG
+
+Don't enable these options unless you trust every user who has the ability to edit the Wiki. A better solution with more security is being tracked in [#665](https://github.com/gollum/gollum/issues/665).
+
 # PAGE SANITIZATION
 
 Gollum uses the [Sanitize](http://wonko.com/post/sanitize) gem to filter out any potentially insecure HTML.
