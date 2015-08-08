@@ -1,4 +1,4 @@
-## SUBPAGES
+# SUBPAGES
 
 Gollum allows you to add a header, sidebar and footer to pages. They will most probably be shared among several pages. Subpages affect all pages in their directory and any subdirectories that do not have a subpage of their own.
 
@@ -6,7 +6,7 @@ Gollum allows you to add a header, sidebar and footer to pages. They will most p
 2. Sidebar files are named `_Sidebar.ext`, where `ext` is one of the supported formats' extensions.
 3. Footer files are named `_Footer.ext`, where `ext` is one of the supported formats' extensions.
 
-## PAGE TITLES
+# PAGE TITLES
 
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
 
@@ -30,7 +30,11 @@ The syntax:
 
 Note that the metadata must be the first piece of text of the page.
 
-## TAGS
+# PAGE SANITIZATION
+
+For security and compatibility reasons, Gollum pages may not contain custom CSS or JavaScript. They will be stripped from the generated HTML. See the [Security](https://github.com/gollum/gollum/wiki/Security#page-sanitization) page for more information.
+
+# TAGS
 
 Gollum's tags have been made to resemble the tags of other markups, especially MediaWiki. The basic syntax is:
 ```
@@ -41,27 +45,27 @@ Some tags will accept attributes which are separated by pipe symbols. Some attri
 * `[[prefix-attribute|tag]]`
 * `[[tag|suffix-attribute]]`
 
-### Link tag
+## Link tag
 
 The link tag creates a clickable link to a resource. It has two forms:
 * `[[linked-resource]]` - the created link's text will be equal to the resource's text
 * `[[link-text|linked-resource]]` - the created link's text will be `link-text`
 
-#### Linking external resources
+### Linking external resources
 
-**Examples:**
+Examples:
 * `[[http://example.com]]`
 * `[[link-text|http://example.com/pdfs/gollum.pdf]]`
 
 Allowed URL protocols are listed [here](https://github.com/gollum/gollum/wiki/Security#allowed-url-protocols).
 
-#### Linking internal files (not images or pages)
+### Linking internal files (not images or pages)
 
 Identical to linking external resources, but the URLs must be paths:
 * Either a relative path, e.g. `docs/diagram.png`. Relative paths point to a file relative to the page, where the link is defined. They must **not** be prefixed with a slash.
 * Or an absolute path, e.g. `/docs/diagram.png`. Absolute paths point to a file relative to Gollum repository's root. They must be prefixed with a slash.
 
-#### Linking internal images
+### Linking internal images
 
 Identical to linking internal files, but also supports several special attributes:
 
@@ -94,7 +98,7 @@ additional content doesn't fill in.
 [[_]]
 ```
 
-#### Linking internal pages
+### Linking internal pages
 
 The following tag will create a link to another Gollum page:
 
@@ -107,28 +111,28 @@ Cannonical page filename is the page's filename, but after applying these rules:
 * Spaces (U+0020) are replaced with dashes (U+002D).
 * Forward slashes (U+002F) are replaced with dashes (U+002D).
 
-**Examples:**
+Examples:
 * `[[J. R. R. Tolkien]]` will reference the `J.-R.-R.-Tolkien.ext` page
 * `[[Movies / The Hobbit]]` will reference the `Movies---The-Hobbit.ext` page
 * `[[モルドール]]` will reference the `モルドール` page
 
 The referenced page may exist anywhere in the git repository. Gollum will search for it and link the first such page that it finds.
 
-### Include tag
+## Include tag
 
 As opposed to the link tag, this one is dedicated to pages (not files), has a special syntax and includes a page into another, rather than linking it:
 ```
 [[include:cannonical-page-filename]]
 ```
 
-### Table-of-contents (TOC) tag
+## Table-of-contents (TOC) tag
 
 Gollum provides a special tag to embed table of contents into a page:
 ```
 [[_TOC_]]
 ```
 
-**Notes:**
+Notes:
 * It is case sensitive, so always use uppercase.
 * It can also be inserted subpages.
 * There is also a global TOC setting (disabled by default) that forces TOC into every page. Simply add the following line to your [configuration file](https://github.com/gollum/gollum#config-file):  
@@ -136,16 +140,16 @@ Gollum provides a special tag to embed table of contents into a page:
     Precious::App.set(:wiki_options, { :universal_toc => true })
     ```
     
-### Escaping tags
+## Escaping tags
 
 In case a tag needs to be displayed on a page literally, preface the tag with a single quote:
 ```
 '[[tag]]
 ```
 
-## CODE BLOCKS
+# CODE BLOCKS
 
-### Fenced code blocks (GitHub style)
+## Fenced code blocks (GitHub style)
 
 Naturally, all pages can benefit from this syntax. Example:
 ```
@@ -161,7 +165,7 @@ Indentation:
 * The block's content should be indented at the same level as the opening backticks. If it is indented with an additional two spaces or one tab, they will be ignored (this makes the blocks easier to read in plaintext).
 * The ending backticks must be indented at the same level as the opening backticks.
 
-### Fenced code blocks (Kramdown style)
+## Fenced code blocks (Kramdown style)
 
 Naturally, all pages can benefit from this syntax. Example:
 ```
@@ -172,7 +176,7 @@ Here comes some code.
 
 The block must be enclosed with three or more tildes (~).
 
-### Syntax highlighted code blocks
+## Syntax highlighted code blocks
 
 This is an extension to GitHub-style code blocks. Naturally, all pages can benefit from this syntax. Example:
 
@@ -198,7 +202,7 @@ Additionally, you can syntax highlight a file from your repository. Naturally, w
 
 In this case, the `/lib/gollum/app.rb` file will be included in the page, and syntax highlighted.
 
-## MATHEMATICS
+# MATHEMATICS
 
 To enable mathematical expressions in Gollum, start it with the `--mathjax` option. We recommend [this page](http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference) to learn about the syntax.
 
@@ -218,9 +222,9 @@ By default, Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-al
 **Notes:**
 * When using the `Org-mode` markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.
 
-## DIAGRAMS
+# DIAGRAMS
 
-### Sequence diagrams
+## Sequence diagrams
 
 Gollum can render sequence diagrams from source on a page. Courtesy of [WebSequenceDiagrams](http://www.websequencediagrams.com). For example:
 ```
@@ -232,7 +236,7 @@ Gollum can render sequence diagrams from source on a page. Courtesy of [WebSeque
 
 You can replace the `blue-modern` style with any other supported style. Open the link above to discover what styles are available.
 
-### PlantUML diagrams
+## PlantUML diagrams
 
 If you install and configure your own [PlantUML server](https://github.com/gollum/gollum/wiki/Custom-PlantUML-Server), Gollum can render PlantUML diagrams from source on a page. Courtesy of [PlantUML](http://plantuml.sourceforge.net/). For example:
 ```
@@ -250,20 +254,20 @@ You can embed any of the diagram types supported by PlantUML: sequence diagrams,
 **Notes:**
 * For wireframe diagrams, you must use the `*@startuml*` tag followed by the `*salt*` keyword syntax. The new `*@salt*` syntax is not supported. See [link](http://plantuml.sourceforge.net/salt.html).
 
-## Macros
+# MACROS
 
 Beside tags, Gollum provides another layer of its own markup - macros. The main differences are:
 * Tags are all predefined and can not be customized. Macros can be customized and you can even create your own.
 * Different syntax.
 
-### Default Macros
+## Default Macros
 
 **AllPages**  
 * Description: Prints a list of all wiki pages.
 * Syntax: `<<AllPages()>>`
 * Result (example): `<ul id="pages"><li>AllPagesMacroPage</li></ul>`
 
-### Custom Macros
+## Custom Macros
 
 Each Macro must:
 
@@ -278,10 +282,3 @@ For example, look at the implementation of the [AllPages Macro](https://github.c
 **Notes:**
 * If you have created a useful Macro, please consider making a pull request to [gollum-lib](https://github.com/gollum/gollum-lib).
 * If you have an idea for a useful Macro, please consider creating an issue for [gollum](https://github.com/gollum/gollum).
-
-## HTML Sanitization
-
-For security and compatibility reasons Gollum wikis may not contain custom CSS
-or JavaScript. These tags will be stripped from the converted HTML. See
-`docs/sanitization.md` for more details on what tags and attributes are
-allowed.
