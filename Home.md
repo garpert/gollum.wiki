@@ -321,6 +321,9 @@ Precious::App.set(:wiki_options, {:universal_toc => true})
 In page files you can get automatic syntax highlighting for a wide range of
 languages (courtesy of [Rouge](https://github.com/jayferd/rouge) or [Pygments](https://rubygems.org/gems/pygments.rb) if it is installed) in two ways. Note that these code blocks are a gollum-wide feature that is present in every markup, in addition to each markup's own way of defining code blocks.
 
+**TODO:** Pygments and:
+- Python 2.5+ (2.7.3 recommended)
+
 ### Backticks
 
 Use the following syntax:
