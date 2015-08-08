@@ -1,18 +1,18 @@
-# Ubuntu 14.04
+## Ubuntu 14.04
 Install `gollum` system-wide.
 ```
 sudo apt-get install ruby1.9.1 ruby1.9.1-dev make zlib1g-dev libicu-dev build-essential git
 sudo gem install gollum
 ```
 
-# Ubuntu 15.04
+## Ubuntu 15.04
 Install `gollum` system-wide.
 ```
 sudo apt-get install ruby ruby-dev make zlib1g-dev libicu-dev build-essential git
 sudo gem install gollum
 ```
 
-# CentOS 7
+## CentOS 7
 Install `gollum` system-wide.
 ```
 sudo yum group install "Development Tools"
@@ -20,10 +20,10 @@ sudo yum install ruby ruby-devel libicu libicu-devel zlib zlib-devel git
 sudo gem install gollum
 ```
 
-# OS X 
+## OS X 
 Install `gollum` system-wide.
 
-## Using Homebrew package manager
+### Using Homebrew package manager
 
 This is based on [https://github.com/brianmario/charlock_holmes#homebrew]. Last tested on a Snow Leopard machine.
 
@@ -39,7 +39,7 @@ On Yosemite (10.10), there seem to be additional problems installing [nokogiri](
 sudo gem install nokogiri -v '1.6.6.2' -- --use-system-libraries --with-xml2-include=/usr/include/libxml2 --with-xml2-lib=/usr/lib
 ```
 
-## Using MacPorts package manager
+### Using MacPorts package manager
 
 First install Ruby. Replace `<ruby-portname>` for the Ruby you wish to install and use (e.g. `ruby21` or `jruby`):
 ```
