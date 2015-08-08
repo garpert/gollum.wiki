@@ -144,7 +144,7 @@ Notes:
 
 In case a tag needs to be displayed on a page literally, preface the tag with a single quote:
 ```
-'[[tag]]
+''[[tag]]
 ```
 
 # CODE BLOCKS
