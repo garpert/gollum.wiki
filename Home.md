@@ -1,3 +1,11 @@
+### Table of Contents
+1. [Subpages](#subpages)
+1. [Sanitization](#sanitization)
+1. [Tags](#tags)
+1. [Code Blocks](#code-blocks)
+1. [Macros](#macros)
+1. [Mathematics](#mathematics)
+
 # SUBPAGES
 
 Gollum allows you to add a header, sidebar and footer to pages. They will most probably be shared among several pages. Subpages affect all pages in their directory and any subdirectories that do not have a subpage of their own.
