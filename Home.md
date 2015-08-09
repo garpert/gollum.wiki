@@ -137,11 +137,12 @@ Gollum provides a special tag to embed table of contents into a page:
 **Notes:**
 * It is case sensitive, so always use uppercase.
 * It can also be inserted subpages.
-* There is also a global TOC setting (disabled by default) that forces TOC into every page. Simply add the following line to your [configuration file](https://github.com/gollum/gollum#config-file):  
-    ```ruby
-    Precious::App.set(:wiki_options, { :universal_toc => true })
-    ```
-    
+
+There is also a global TOC setting (disabled by default) that forces TOC into every page. Simply add the following line to your [configuration file](https://github.com/gollum/gollum#config-file):  
+```ruby
+Precious::App.set(:wiki_options, { :universal_toc => true })
+```
+
 ## Escaping tags
 
 In case a tag needs to be displayed on a page literally, preface the tag with a single quote:
