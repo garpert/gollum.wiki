@@ -205,25 +205,34 @@ Additionally, you can syntax highlight a file from your repository. Naturally, w
 
 In this case, the `/lib/gollum/app.rb` file will be included in the page, and syntax highlighted.
 
-# MATHEMATICS
+# MACROS
 
-To enable mathematical expressions in Gollum, start it with the `--mathjax` option. We recommend [this page](http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference) to learn about the syntax.
+Beside tags, Gollum provides another layer of its own markup - macros. The main differences are:
+* Tags are all predefined and can not be customized. Macros can be customized and you can even create your own.
+* Different syntax.
 
-**Examples:**
-* Inline math:  
-    ```
-    \\\(2^2\\\)
-    ```
-* Display math:  
-    ```text
-    $$2^2$$
-    \\\[2^2\\\]
-    ```
+## Default Macros
 
-By default, Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-all` extension. You can also set your own mathjax configuration with the `--mathjax-config` option.
+**AllPages**  
+* Description: Prints a list of all wiki pages.
+* Syntax: `<<AllPages()>>`
+* Result (example): `<ul id="pages"><li>AllPagesMacroPage</li></ul>`
+
+## Custom Macros
+
+Each Macro must:
+
+1. Subclass the [abstract Macro class](https://github.com/gollum/gollum-lib).
+2. Override the `render` method.
+3. Be registered in Gollum. Therefore:
+    * either start Gollum with the `--config` option and put your custom Macro class in the `config.rb` file,
+    * or start Gollum via Rack and put your custom Macro class in the `config.ru` file.
+
+For example, look at the implementation of the [AllPages Macro](https://github.com/gollum/gollum-lib/blob/master/lib/gollum-lib/macro/all_pages.rb).
 
 **Notes:**
-* When using the `Org-mode` markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.
+* If you have created a useful Macro, please consider making a pull request to [gollum-lib](https://github.com/gollum/gollum-lib).
+* If you have an idea for a useful Macro, please consider creating an issue for [gollum](https://github.com/gollum/gollum).
 
 # DIAGRAMS
 
@@ -257,31 +266,22 @@ You can embed any of the diagram types supported by PlantUML: sequence diagrams,
 **Notes:**
 * For wireframe diagrams, you must use the `*@startuml*` tag followed by the `*salt*` keyword syntax. The new `*@salt*` syntax is not supported. See [link](http://plantuml.sourceforge.net/salt.html).
 
-# MACROS
+# MATHEMATICS
 
-Beside tags, Gollum provides another layer of its own markup - macros. The main differences are:
-* Tags are all predefined and can not be customized. Macros can be customized and you can even create your own.
-* Different syntax.
+To enable mathematical expressions in Gollum, start it with the `--mathjax` option. We recommend [this page](http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference) to learn about the syntax.
 
-## Default Macros
+**Examples:**
+* Inline math:  
+    ```
+    \\\(2^2\\\)
+    ```
+* Display math:  
+    ```text
+    $$2^2$$
+    \\\[2^2\\\]
+    ```
 
-**AllPages**  
-* Description: Prints a list of all wiki pages.
-* Syntax: `<<AllPages()>>`
-* Result (example): `<ul id="pages"><li>AllPagesMacroPage</li></ul>`
-
-## Custom Macros
-
-Each Macro must:
-
-1. Subclass the [abstract Macro class](https://github.com/gollum/gollum-lib).
-2. Override the `render` method.
-3. Be registered in Gollum. Therefore:
-    * either start Gollum with the `--config` option and put your custom Macro class in the `config.rb` file,
-    * or start Gollum via Rack and put your custom Macro class in the `config.ru` file.
-
-For example, look at the implementation of the [AllPages Macro](https://github.com/gollum/gollum-lib/blob/master/lib/gollum-lib/macro/all_pages.rb).
+By default, Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-all` extension. You can also set your own mathjax configuration with the `--mathjax-config` option.
 
 **Notes:**
-* If you have created a useful Macro, please consider making a pull request to [gollum-lib](https://github.com/gollum/gollum-lib).
-* If you have an idea for a useful Macro, please consider creating an issue for [gollum](https://github.com/gollum/gollum).
+* When using the `Org-mode` markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.
