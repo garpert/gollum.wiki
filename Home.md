@@ -154,11 +154,12 @@ In case a tag needs to be displayed on a page literally, preface the tag with a 
 ## Fenced code blocks (GitHub style)
 
 Naturally, all pages can benefit from this syntax. Example:
-```
-def foo
-    puts 'bar'
-end
-```
+    
+    ```
+    def foo
+        puts 'bar'
+    end
+    ```
 
 The block must be enclosed with three backticks.
 
