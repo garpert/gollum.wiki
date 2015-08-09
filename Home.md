@@ -136,7 +136,7 @@ Gollum provides a special tag to embed table of contents into a page:
 
 **Notes:**
 * It is case sensitive, so always use uppercase.
-* It can also be inserted subpages.
+* It can also be inserted into subpages.
 
 There is also a global TOC setting (disabled by default) that forces TOC into every page. Simply add the following line to your [configuration file](https://github.com/gollum/gollum#config-file):  
 ```ruby
