@@ -1,6 +1,6 @@
-### Table of Contents
+### Navigate this page:
 1. [Subpages](#subpages)
-1. [Sanitization](#sanitization)
+1. [Sanitization](#page-sanitization)
 1. [Tags](#tags)
 1. [Code Blocks](#code-blocks)
 1. [Macros](#macros)
