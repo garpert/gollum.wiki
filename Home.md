@@ -116,7 +116,7 @@ Cannonical page filename is the page's filename, but after applying these rules:
 **Examples:**
 * `[[J. R. R. Tolkien]]` will reference the `J.-R.-R.-Tolkien.ext` page
 * `[[Movies / The Hobbit]]` will reference the `Movies---The-Hobbit.ext` page
-* `[[モルドール]]` will reference the `モルドール` page
+* `[[モルドール]]` will reference the `モルドール.ext` page
 
 The referenced page may exist anywhere in the git repository. Gollum will search for it and link the first such page that it finds.
 
