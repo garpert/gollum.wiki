@@ -122,7 +122,7 @@ The referenced page may exist anywhere in the git repository. Gollum will search
 
 ## Include tag
 
-As opposed to the link tag, this one is dedicated to pages (not files), has a special syntax and includes a page into another, rather than linking it:
+As opposed to the link tag, this one is dedicated to pages, has a special syntax and includes a page into another, rather than linking it:
 ```
 [[include:cannonical-page-filename]]
 ```
