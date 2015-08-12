@@ -12,7 +12,7 @@ Precious::App.set(:default_markup, :markdown) # set your favorite markup languag
 Precious::App.set(:wiki_options, wiki_options)
 run Precious::App
 ```
-Your Rack middleware can pass author details to Gollum in a Hash in the session under the 'gollum.author' key.
+Your Rack middleware can pass author details to Gollum in a Hash in the session under the `gollum.author` key.
 
 ## The options hash
 
