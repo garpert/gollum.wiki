@@ -8,7 +8,7 @@ RUN gem install gollum
 RUN gem install redcarpet org-ruby 
 VOLUME /wiki
 WORKDIR /wiki
-CMD ["gollum", "--port", 80]
+CMD ["gollum", "--port", "80"]
 EXPOSE 80
 ^Z
 $ docker build -t gollum . 
