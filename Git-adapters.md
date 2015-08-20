@@ -19,7 +19,7 @@ This adapter is the default when using jruby, so no further steps are necessary 
 Command line:
 
 1. Make sure you install the target adapter first, e.g. `[sudo] gem install gollum-rugged_adapter`.
-2. When launching Gollum, use the `--adapter` command line option:
+2. When launching Gollum, use the `--adapter` command line option:  
     ```
     # replace "ADAPTER" for the target adapter, e.g. "rugged"
     gollum --adapter [ADAPTER]
@@ -27,7 +27,7 @@ Command line:
 
 Rack configuration file:
 
-1. Put the following into your `config.ru` (**before** you require `gollum`):
+1. Put the following into your `config.ru` (**before** you require `gollum`):  
    ```ruby
    module Gollum
      # to require 'my_adapter':
