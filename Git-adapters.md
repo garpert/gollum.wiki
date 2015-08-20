@@ -14,28 +14,30 @@ A third-party adapter is being developed that uses [RJGit](https://github.com/re
 
 This adapter is the default when using jruby, so no further steps are necessary to get it running after doing `gem install gollum`.
 
-## Changing adapters
+# CHANGING ADAPTERS
 
-Make sure your desired adapter is installed via `gem install`.
+Command line:
 
-Use the commandline option:
-```bash
-./bin/gollum --adapter [ADAPTER]
-```
+1. Make sure you install the target adapter first, e.g. `[sudo] gem install gollum-rugged_adapter`.
+2. When launching Gollum, use the `--adapter` command line option:
+    ```
+    # replace "ADAPTER" for the target adapter, e.g. "rugged"
+    gollum --adapter [ADAPTER]
+    ```
 
-Or when mounting Gollum in a rack app manually, set the following constant (in `config.ru`) *before* you require `gollum`:
+Rack configuration file:
 
-```ruby
-module Gollum
-  Gollum::GIT_ADAPTER = "my" # To require 'my_adapter'
-end
-```
+1. Put the following into your `config.ru` (**before** you require `gollum`):
+   ```ruby
+   module Gollum
+     # to require 'my_adapter':
+     Gollum::GIT_ADAPTER = "my"
+   end
+   ```
 
-Known adapters are defined in `gollum-lib`'s `lib/gollum-lib.rb` file.
+# HOW TO CONTRIBUTE
 
-## How to contribute
-
-### To existing adapters
+## Existing adapters
 * Fork the `gollum-lib` repository
 * Fork the adapter you're interested in
 * Change `gollum-lib`'s Gemfile to point to your local adapter (`gem ADAPTER, :path => PATH`)
@@ -46,7 +48,7 @@ Known adapters are defined in `gollum-lib`'s `lib/gollum-lib.rb` file.
 * Run `gollum-lib`s test suite
 * If everything passes, open a pull request
 
-### Adding your own adapter
+## Creating your own
 There are generic adapter specs for the gollum project. If you're starting a new adapter project, be sure to begin by making these specs pass. To include them, add the following line to the project's Gemfile:
 ```ruby
 gem 'adapter_specs', :git => 'https://github.com/gollum/adapter_specs.git'
