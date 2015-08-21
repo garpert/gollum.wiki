@@ -12,6 +12,15 @@ sudo apt-get install ruby ruby-dev make zlib1g-dev libicu-dev build-essential gi
 sudo gem install gollum
 ```
 
+## Debian
+Install `gollum` system-wide.
+```
+apt-get install build-essential make \
+        ruby1.9.3 rubygems ruby-dev \
+        li
+gem1.9.3 install gollum
+```
+
 ## CentOS 7
 Install `gollum` system-wide.
 ```
@@ -29,7 +38,7 @@ First, install [JRuby](http://jruby.org/download) and then:
 ~$ gem install gollum
 ```
 
-## OS X 
+## OS X
 Install `gollum` system-wide.
 
 ### Using Homebrew package manager
