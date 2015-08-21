@@ -15,9 +15,8 @@ sudo gem install gollum
 ## Debian
 Install `gollum` system-wide.
 ```
-apt-get install build-essential make \
-        ruby1.9.3 rubygems ruby-dev \
-        li
+apt-get install build-essential make ruby1.9.3 rubygems ruby-dev \
+    libicu-dev zlib1g-dev libicu-dev
 gem1.9.3 install gollum
 ```
 
