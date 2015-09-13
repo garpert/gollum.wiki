@@ -1,12 +1,12 @@
 ### Navigate this page:
 1. [Setting page titles](#subpages)
 1. [Using subpages](#subpages)
-1. [Page Sanitization (security note)](#page-sanitization)
-1. [Gollum Tag reference](#tags)
-1. [Gollum Code Block reference](#code-blocks)
-1. [Gollum Macro reference](#macros)
-1. [Gollum Diagram reference](#diagrams)
-1. [Integrating Mathematics](#mathematics)
+1. [Page sanitization (security note)](#page-sanitization)
+1. [Gollum tag reference](#tags)
+1. [Gollum code block reference](#code-blocks)
+1. [Gollum macro reference](#macros)
+1. [Gollum diagram reference](#diagrams)
+1. [Integrating mathematics](#mathematics)
 
 # PAGE TITLES
 
