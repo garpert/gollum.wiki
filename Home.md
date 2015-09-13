@@ -1,18 +1,12 @@
 ### Navigate this page:
-1. [Subpages](#subpages)
-1. [Sanitization](#page-sanitization)
-1. [Tags](#tags)
-1. [Code Blocks](#code-blocks)
-1. [Macros](#macros)
-1. [Mathematics](#mathematics)
-
-# SUBPAGES
-
-Gollum allows you to add a header, sidebar and footer to pages. They will most probably be shared among several pages. Subpages affect all pages in their directory and any subdirectories that do not have a subpage of their own.
-
-1. Header files are named `_Header.ext`, where `ext` is one of the supported formats' extensions.
-2. Sidebar files are named `_Sidebar.ext`, where `ext` is one of the supported formats' extensions.
-3. Footer files are named `_Footer.ext`, where `ext` is one of the supported formats' extensions.
+1. [Setting page titles](#subpages)
+1. [Using subpages](#subpages)
+1. [Page Sanitization (security note)](#page-sanitization)
+1. [Gollum Tag reference](#tags)
+1. [Gollum Code Block reference](#code-blocks)
+1. [Gollum Macro reference](#macros)
+1. [Gollum Diagram reference](#diagrams)
+1. [Integrating Mathematics](#mathematics)
 
 # PAGE TITLES
 
@@ -35,10 +29,18 @@ This option overrides the metadata syntax.
 
 The syntax:
 ```
-<!-- --- title: New Title -->
+<!-- --- title: My page title -->
 ```
 
-Note that the metadata must be the first piece of text of the page.
+Note that the metadata must be the first piece of text on the page.
+
+# SUBPAGES
+
+Gollum allows you to add a header, sidebar and footer to pages. They will most probably be shared among several pages. Subpages affect all pages in their directory and any subdirectories that do not have a subpage of their own.
+
+1. Header files are named `_Header.ext`, where `ext` is one of the supported formats' extensions.
+2. Sidebar files are named `_Sidebar.ext`, where `ext` is one of the supported formats' extensions.
+3. Footer files are named `_Footer.ext`, where `ext` is one of the supported formats' extensions.
 
 # PAGE SANITIZATION
 
