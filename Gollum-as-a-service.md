@@ -9,7 +9,7 @@ Should you want to run Gollum as a system service:
 2. Add a `ExecStart=...` line. This line specifies the location of gollum executable and arguments to run it with. Use [Gollum README](https://github.com/gollum/gollum#configuration) or `gollum --help` to display the list of available arguments.  
 Complete example:  
     ```
-    ExecStart=/usr/local/bin/gollum --allow-uploads --gollum-path /home/%i/wiki/ --show-all --base-path wiki
+    ExecStart=/usr/local/bin/gollum --gollum-path /home/%i/wiki/ --show-all
     ```
 3. Start the service: `[sudo] systemctl start gollum@.service`
 
