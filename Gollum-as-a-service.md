@@ -5,7 +5,7 @@ If you have any questions, feel free to ping `@tuftedocelot` on GitHub or shoot 
 ### System service
 Should you want to run Gollum as a system service:
 
-1. Create a `gollum@.service` file.
+1. Create a `gollum@.service` file. Complete example can be seen [here](https://github.com/gollum/gollum/blob/master/contrib/systemd/gollum%40.service).
 2. Add a `ExecStart=...` line. This line specifies the location of gollum executable and arguments to run it with. Use [Gollum README](https://github.com/gollum/gollum#configuration) or `gollum --help` to display the list of available arguments.  
 Complete example:  
     ```
