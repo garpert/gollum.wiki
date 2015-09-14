@@ -1,16 +1,25 @@
-## SYSTEMD
-If you have any questions, feel free to ping @tuftedocelot on Github or shoot an email to tuftedocelot@fastmail.fm
+## LINUX (SYSTEMD)
+A great introduction to systemd can be found [here](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units).
+If you have any questions, feel free to ping `@tuftedocelot` on GitHub or shoot an email to `tuftedocelot@fastmail.fm`.
 
-### As a system service
-The systemd service file has two main configuration options. `User=%i` is to run the gollum process as its own user instead of root. This is incorporated via appending the username to `gollum@` when starting the service. Thus, if you created a `smeagol` user, you would start the service with `# systemctl start gollum@smeagol`.
+### System service
+Should you want to run Gollum as a system service:
 
-The `ExecStart=` line names the location of the gollum executable and specifies arguments as you would if starting gollum from the terminal. All options in `gollum --help` can be placed here. For example, in my service file I use: `ExecStart=/usr/local/bin/gollum --allow-uploads --gollum-path /home/%i/wiki/ --show-all --base-path wiki`.
+1. Create a `gollum@.service` file.
+2. Add a `ExecStart=...` line. This line specifies the location of gollum executable and arguments to run it with. Use [Gollum README](https://github.com/gollum/gollum#configuration) or `gollum --help` to display the list of available arguments. Complete example: `ExecStart=/usr/local/bin/gollum --allow-uploads --gollum-path /home/%i/wiki/ --show-all --base-path wiki`.
+3. Start the service: `[sudo] systemctl start gollum@.service`
 
-### As a user service
-Alternatively, gollum can be made to run in a user session rather than as a user. To achieve this:
+### System service, run under a particular user
+Should you want to run Gollum as a system service, but under a particular user (root by default):
 
-1. Remove the `User=%i` line from `gollum@.service`
+1. Add a `User=%i` line to `gollum@.service` file.
+2. Rename `gollum@.service` to `gollum@<target-user>.service`, where `<target-user>` is the user to run Gollum under.
+3. Start the service: `[sudo] systemctl start gollum@.service`
+
+### User service
+There is an alternative to the previous setup: run the service in a user session. To achieve this:
+
+1. Complete the first two steps of making a system service (see above).
 2. Rename `gollum@.service` to `gollum.service`.
-3. Create a folder `mkdir -p ~/.config/systemd/user/` and copy `gollum.service` to there.
-4. Edit `gollum.service` as needed (location of gollum bin, extra arguments, etc)
-5. Start the user service via `systemctl --user start gollum`
+3. Create the `mkdir -p ~/.config/systemd/user/` folder and move the `gollum.service` file there. Edit `gollum.service` as needed.
+5. Start the user service via `[sudo] systemctl --user start gollum`.
