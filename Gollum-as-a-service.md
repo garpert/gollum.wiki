@@ -30,7 +30,7 @@ There is an alternative to the previous setup: run the service in a user session
 3. Create the `mkdir -p ~/.config/systemd/user/` folder and move the `gollum.service` file there. Edit `gollum.service` as needed.
 5. Start the user service via `[sudo] systemctl --user start gollum`.
 
-## OPENRC (LINUX/BSD)
+## LINUX/BSD (OPENRC)
 Basic information on OpenRC can be found [here](https://en.wikipedia.org/wiki/OpenRC).
 
 Complete example of the service can be seen [here](https://github.com/gollum/gollum/tree/master/contrib/openrc).
