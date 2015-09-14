@@ -2,10 +2,12 @@
 A great introduction to systemd can be found [here](https://www.digitalocean.com/community/tutorials/how-to-use-systemctl-to-manage-systemd-services-and-units).
 If you have any questions, feel free to ping `@tuftedocelot` on GitHub or shoot an email to `tuftedocelot@fastmail.fm`.
 
+Complete example of the service can be seen [here](https://github.com/gollum/gollum/blob/master/contrib/systemd/gollum%40.service).
+
 ### System service
 Should you want to run Gollum as a system service:
 
-1. Create a `gollum@.service` file. Complete example can be seen [here](https://github.com/gollum/gollum/blob/master/contrib/systemd/gollum%40.service).
+1. Create a `gollum@.service` file.
 2. Add a `ExecStart=...` line. This line specifies the location of gollum executable and arguments to run it with. Use [Gollum README](https://github.com/gollum/gollum#configuration) or `gollum --help` to display the list of available arguments.  
 Complete example:  
     ```
