@@ -30,6 +30,23 @@ There is an alternative to the previous setup: run the service in a user session
 3. Create the `mkdir -p ~/.config/systemd/user/` folder and move the `gollum.service` file there. Edit `gollum.service` as needed.
 5. Start the user service via `[sudo] systemctl --user start gollum`.
 
+## LINUX (SysV)
+Older Debian versions (and derived distributions like Ubuntu) still use a SysV-style init system, which uses shell scripts as service files.
+[contrib/sysv-debian/](https://github.com/n-st/gollum/tree/sysv-init-script/contrib/sysv-debian/) contains an example of such a service file.
+
+To install it:
+
+1. Copy `contrib/sysv-debian/init.d/gollum` to `/etc/init.d/` on your system.
+2. Adapt the `GOLLUM_*` variables to your needs:  
+`GOLLUM_USER` sets the user the `gollum` process will be run as,  
+`GOLLUM_BASE` sets the path to the repository that contains the wiki contents, and  
+`GOLLUM_OPTS` allows you to set additional parameters passed to `gollum` on the commandline (see `gollum -h` for documentation on those).
+3. Make the script executable if it isn't already:  
+`chmod +x /etc/init.d/gollum`
+4. Depending on your system, use `service gollum start` or `/etc/init.d/gollum start` to start Gollum.  
+The script understands the parameters `start`, `stop`, `restart`, and `status`.
+
+
 ## LINUX/BSD (OPENRC)
 Basic information on OpenRC can be found [here](https://en.wikipedia.org/wiki/OpenRC).
 
