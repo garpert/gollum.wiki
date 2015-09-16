@@ -20,7 +20,7 @@ Should you want to run Gollum as a system service, but under a particular user (
 
 1. Add a `User=%i` line to `gollum@.service` file.
 2. Rename `gollum@.service` to `gollum@<target-user>.service`, where `<target-user>` is the user to run Gollum under.
-3. Start the service: `[sudo] systemctl start gollum@.service`
+3. Start the service: `[sudo] systemctl start gollum@gollum.service`
 
 ### User service
 There is an alternative to the previous setup: run the service in a user session. To achieve this:
