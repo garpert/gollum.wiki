@@ -32,7 +32,7 @@ There is an alternative to the previous setup: run the service in a user session
 
 ## LINUX (SysV)
 Older Debian versions (and derived distributions like Ubuntu) still use a SysV-style init system, which uses shell scripts as service files.
-[contrib/sysv-debian/](https://github.com/n-st/gollum/tree/sysv-init-script/contrib/sysv-debian/) contains an example of such a service file.
+[contrib/sysv-debian/](https://github.com/gollum/gollum/tree/master/contrib/sysv-debian/) contains an example of such a service file.
 
 To install it:
 
