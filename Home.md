@@ -44,7 +44,7 @@ Gollum allows you to add a header, sidebar and footer to pages. They will most p
 
 # PAGE SANITIZATION
 
-For security and compatibility reasons, Gollum pages may not contain custom CSS or JavaScript. They will be stripped from the generated HTML. See the [Security](https://github.com/gollum/gollum/wiki/Security#page-sanitization) page for more information.
+For security and compatibility reasons, Gollum pages may not contain custom CSS, JavaScript, and potentially dangerous or unknown HTML markup. They will be stripped from the generated HTML. See the [Security](https://github.com/gollum/gollum/wiki/Security#page-sanitization) page for more information.
 
 # TAGS
 
