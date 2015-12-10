@@ -7,7 +7,7 @@
 1. [Gollum macro reference](#macros)
 1. [Gollum diagram reference](#diagrams)
 1. [Integrating mathematics](#mathematics)
-我试一试
+
 # PAGE TITLES
 
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
@@ -270,7 +270,7 @@ Alice -> Bob: Another authentication Request
 Alice <-- Bob: another authentication Response
 @enduml
 ```
-ada
+
 You can embed any of the diagram types supported by PlantUML: sequence diagrams, case diagrams, class diagrams, activity diagrams, component diagrams, object diagrams and even wireframe diagrams.
 
 **Notes:**
