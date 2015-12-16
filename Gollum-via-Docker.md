@@ -17,7 +17,7 @@ _Be sure to note the IP of the docker virtual machine, if running through Virtua
               \____\_______/
 
 
-docker is configured to use the default machine with IP **123.456.78.90**
+docker is configured to use the default machine with IP 123.456.78.90
 For help getting started, check out the docs at https://docs.docker.com
 ```
 
