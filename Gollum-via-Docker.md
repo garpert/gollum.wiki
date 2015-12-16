@@ -5,6 +5,22 @@ If you don't have Docker already installed, Docker Toolbox is a convenient packa
 
 After Docker installs, choose to launch the **Docker Quickstart Terminal** which will automatically setup Docker and VirtualBox for the first time.
 
+_Be sure to note the IP of the docker virtual machine, if running through VirtualBox!_
+```
+                        ##         .
+                  ## ## ##        ==
+               ## ## ## ## ##    ===
+           /"""""""""""""""""\___/ ===
+      ~~~ {~~ ~~~~ ~~~ ~~~~ ~~~ ~ /  ===- ~~~
+           \______ o           __/
+             \    \         __/
+              \____\_______/
+
+
+docker is configured to use the default machine with IP **123.456.78.90**
+For help getting started, check out the docs at https://docs.docker.com
+```
+
 ## Prerequisite: Git
 'nuff said.
 
@@ -55,9 +71,9 @@ After the terminal is done working away, the console will say `Successfully buil
 ```
 $ docker run -v `pwd`:/wiki -p 4567:80 gollum
 ```
-This will bind our current folder as a symlink to the container's `/wiki` folder and forward port `80` of the container to our localhost's port `4567`.
+This will bind our current folder as a symlink to the container's `/wiki` folder and forward port `80` of the container to port `4567`. Note: if Docker is running _inside_ VirtualBox (e.g. on Windows or Mac) then this is to the IP of VirtualBox as noted above, not localhost of the OS. See the following discussion on setting up automatic VirtualBox forwarding to localhost: [https://forums.docker.com/t/using-localhost-for-to-access-running-container/3148/3](https://forums.docker.com/t/using-localhost-for-to-access-running-container/3148/3)
 
 Note: the symlink and port forwarding can also be setup using the Kitematic GUI once the container is running.
 
 ## Accessing the Gollum GUI
-* Access the GUI using [http://127.0.0.1:4567](http://127.0.0.1:4567)
+* Access the GUI using the web browser [http://127.0.0.1:4567](http://127.0.0.1:4567) or the IP of the VirtualBox host.
