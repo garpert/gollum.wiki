@@ -3,11 +3,22 @@ Gollum wikis can be run inside a Docker container on Windows, Mac or Linux. The 
 ## Prerequisite: Docker
 If you don't have Docker already installed, Docker Toolbox is a convenient package of the Docker binary, VirtualBox (which is used to house containers) and a GUI called Kitematic. Download the version for your operating system here: [https://www.docker.com/docker-toolbox](https://www.docker.com/docker-toolbox)
 
-After Docker installs, choose to launch the _Docker Quickstart Terminal_ which will automatically setup Docker and VirtualBox for the first time.
+After Docker installs, choose to launch the **Docker Quickstart Terminal** which will automatically setup Docker and VirtualBox for the first time.
+
+## Prerequisite: Git
+'nuff said.
+
+## Preparing the Gollum Workspace
+* Create a new folder on your machine to house your Wiki. This guide will assume `~/my-gollum-wiki`
+* Navigate to the workspace folder and create a new, local Git repository. This is what Gollum will use to save commits.
+```
+cd ~/my-gollum-wiki
+git init
+```
 
 ## Creating the Dockerfile
-* Create a new folder on your machine to house the Dockerfile. This guide will assume `~/my-gollum-wiki`
-* Create a new file in that folder with the exact name of `Dockerfile` and paste the following contents inside:
+* Ensure one is (still) in the Docker Quickstart Terminal window/Open a new command prompt
+* Create a new file in the workspace folder with the exact name of `Dockerfile` and paste the following contents inside:
 ```
 FROM ruby
 RUN apt-get -y update && apt-get -y install libicu-dev
@@ -20,22 +31,23 @@ EXPOSE 80
 ```
 
 This file will instruct Docker to:
+
 1. baseline its image from the [official Ruby repo on Docker Hub](https://hub.docker.com/_/ruby/)
 2. install developer tools, gollum and its dependencies (e.g. for the GUI)
-3. change the working directory of the Docker container to and provide a external symlink (for the actual OS to connect to) for a folder called `/wiki` 
+3. change the working directory of the Docker container to and provide a external symlink (for the actual OS to connect to) for a folder inside the container called `/wiki` 
 4. start the gollum engine automatically on port 80
 5. expose the container's port so we can connect to it on our machine
 
 ## Building the Docker image
-* Open the command prompt and navigate to the folder that houses the Dockerfile, `~/my-gollum-wiki/`
-* Run the following command to build an image from the Dockerfile with a _tagname_ `gollum`:
+* Ensure one is (still) in the Docker Quickstart Terminal window/Open a new command prompt
+* Navigate to the folder that houses the Dockerfile, `~/my-gollum-wiki/`
+* Run the following command to build an image from the Dockerfile with a tagname of _gollum_
 ```
 docker build -t gollum .
 ```
+After the terminal is done working away, the console will say `Successfully built` with the image ID created.
 
-**TODO:** rest of the guide
-
-**TODO:** some commentary, anyone?
+## Running the Docker Container
 
 ```
 $ docker run -v `pwd`:/wiki -p 80:80 gollum
