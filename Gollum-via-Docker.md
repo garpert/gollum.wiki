@@ -18,6 +18,7 @@ WORKDIR /wiki
 CMD ["gollum", "--port", "80"]
 EXPOSE 80
 ```
+
 This file will instruct Docker to:
 1. baseline its image from the [official Ruby repo on Docker Hub](https://hub.docker.com/_/ruby/)
 2. install developer tools, gollum and its dependencies (e.g. for the GUI)
