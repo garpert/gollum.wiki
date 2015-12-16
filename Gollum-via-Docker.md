@@ -48,8 +48,16 @@ docker build -t gollum .
 After the terminal is done working away, the console will say `Successfully built` with the image ID created.
 
 ## Running the Docker Container
+* Now we'll spin up a container based on the image created
+* Ensure one is (still) in the Docker Quickstart Terminal window/Open a new command prompt
+* Navigate to the folder of our git repository, `~/my-gollum-wiki/`
+* Run the following command to boot up our image tag-named `gollum`:
+```
+$ docker run -v `pwd`:/wiki -p 4567:80 gollum
+```
+This will bind our current folder as a symlink to the container's `/wiki` folder and forward port `80` of the container to our localhost's port `4567`.
 
-```
-$ docker run -v `pwd`:/wiki -p 80:80 gollum
-...
-```
+Note: the symlink and port forwarding can also be setup using the Kitematic GUI once the container is running.
+
+## Accessing the Gollum GUI
+* Access the GUI using [http://127.0.0.1:4567](http://127.0.0.1:4567)
