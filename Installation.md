@@ -5,7 +5,7 @@ sudo apt-get install ruby1.9.1 ruby1.9.1-dev make zlib1g-dev libicu-dev build-es
 sudo gem install gollum
 ```
 
-## Ubuntu 15.04
+## Ubuntu 15.04/15.10
 Install `gollum` system-wide.
 ```
 sudo apt-get install ruby ruby-dev make zlib1g-dev libicu-dev build-essential git
