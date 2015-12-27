@@ -83,7 +83,7 @@ sudo gem install gollum
 
 Use RVM to install the current version of ruby and use this version as the default `ruby` command:
 ```
-rvm install current && rvm use current
+sudo rvm install current && rvm use current
 ```
 
 Install gollum:
