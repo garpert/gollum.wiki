@@ -86,6 +86,11 @@ Use RVM to install the current version of ruby and use this version as the defau
 sudo rvm install current && rvm use current
 ```
 
+Install gem compilation dependency:
+```
+sudo port install icu
+```
+
 Install gollum:
 ```
 sudo gem install gollum
