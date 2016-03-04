@@ -1,6 +1,7 @@
 ## Install local PlantUML server
 
 These instructions have been tested on Debian Jessie and Ubuntu 14.04 LTS distributions.
+
 ```
 sudo apt-get install maven graphviz openjdk-7-jdk git-core  
 git clone https://github.com/plantuml/plantuml-server.git
@@ -9,27 +10,33 @@ mvn package
 ```
 
 After building the package you can start a local server using the embedded jetty server:
+
 ```
 mvn jetty:run
 ```
 
 The server will then be available on *http://localhost:8080/plantuml*. 
 
-## Run PlantUML on a server
+## Run PlantUML with Tomcat
 
-These instructions are to run PlantUML using the default Jetty server on Ubuntu Server:
+First you need to create a plantuml.war file from the source code:
+
 ```
-sudo apt-get install jetty
+sudo apt-get install tomcat7 graphviz openjdk-7-jdk git-core maven
+git clone https://github.com/plantuml/plantuml-server.git
+cd plantuml-server
+mvn package
+```
+Then copy the *plantuml.war* file generated when building the package (mvn package) to the Tomcat applications folder:
+
+```
+sudo cp plantuml.war /var/lib/tomcat7/webapps/plantuml.war
+sudo chown tomcat7:tomcat7 /usr/share/jetty/webapps/plantuml.war
+sudo service restart tomcat7
 ```
 
-Edit the */etc/default/jetty* file and change *NO_START* to 0 so jetty is started by default. Then copy the *plantuml.war* file generated when building the package (mvn package) to the Jetty applications folder:
-```
-sudo cp plantuml.war /usr/share/jetty/webapps/plantuml.war
-sudo chown jetty:jetty /usr/share/jetty/webapps/plantuml.war
-sudo service restart jetty
-```
-
-After restarting Jetty the application will be running on the server port 8080. You can change the port and other parameters in the */etc/default/jetty* file.
+After restarting Tomcat the application will be running on the server port 8080.
+You can change the port and other parameters in the */etc/tomcat7/server.xml* file.
 
 ## Configuring gollum-lib
 
