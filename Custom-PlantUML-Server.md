@@ -38,9 +38,12 @@ sudo service restart tomcat7
 After restarting Tomcat the application will be running on the server port 8080.
 You can change the port and other parameters in the */etc/tomcat7/server.xml* file.
 
-## Configuring gollum-lib
+## Configuring a PlantUML server
 
-If you have a remote PlantUML server and want gollum-lib to use that server for rendering diagrams you can set the server URL using the following snippet after requiring gollum-lib:
+By default gollum-lib expects the PlantUML server to be located on *http://localhost:8080/plantuml/png*.
+If the PlantUML server is located on a different location you can change the default by calling the following
+snipped in your code:
+
 ```ruby
 require "gollum-lib"
 
@@ -49,7 +52,27 @@ Gollum::Filter::PlantUML.configure do |config|
 end
 ```
 
-PlantUML can generate diagrams in PNG, SVG and TXT formats. The way you select which format you want is by replacing the last part of the URL path:
+## Gollum configuration
+
+If you are using [Gollum](https://github.com/gollum/gollum) you can create a config.rb file with the snipped above
+to configure the PlantUML server endpoint:
+
+```ruby
+## file: config.rb
+## Note: do not require gollum-lib
+
+Gollum::Filter::PlantUML.configure do |config|
+    config.url = "http://my-own-plantuml.com:8080/plantuml/png"
+end
+```
+
+then you can invoke Gollum using the --config option:
+
+    my-wiki$ gollum --config config.rb
+
+## PNG, SVG, ASCII
+
+PlantUML can generate diagrams in PNG, SVG and ASCII formats. The way you select which format you want is by replacing the last part of the URL path:
 
   - PNG:  http://my-own-plantuml.com:8080/plantuml/png
   - SVG:  http://my-own-plantuml.com:8080/plantuml/svg
