@@ -265,7 +265,6 @@ If you install and configure your own [PlantUML server](https://github.com/gollu
 @startuml
 Alice -> Bob: Authentication Request
 Bob --> Alice: Authentication Response
-
 Alice -> Bob: Another authentication Request
 Alice <-- Bob: another authentication Response
 @enduml
@@ -275,7 +274,7 @@ You can embed any of the diagram types supported by PlantUML: sequence diagrams,
 
 **Notes:**
 * For wireframe diagrams, you must use the `*@startuml*` tag followed by the `*salt*` keyword syntax. The new `*@salt*` syntax is not supported. See [link](http://plantuml.sourceforge.net/salt.html).
-
+* There cannot be empty lines inside the @startuml/@enduml block. PlantUML expects a single paragraph and adding empty lines in between will be read as multiple paragraphs.
 # MATHEMATICS
 
 To enable mathematical expressions in Gollum, start it with the `--mathjax` option. We recommend [this page](http://meta.math.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference) to learn about the syntax.
