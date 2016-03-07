@@ -41,7 +41,7 @@ You can change the port and other parameters in the */etc/tomcat7/server.xml* fi
 ## Configuring a PlantUML server
 
 By default gollum-lib expects the PlantUML server to be located on *http://localhost:8080/plantuml/png*.
-If the PlantUML server is located on a different location you can change the default by calling the following
+If the PlantUML server is on a different location you can change the default by calling the following
 snipped in your code:
 
 ```ruby
