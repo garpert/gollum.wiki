@@ -40,7 +40,7 @@ To install it:
 2. Adapt the `GOLLUM_*` variables to your needs:  
 `GOLLUM_USER` sets the user the `gollum` process will be run as,  
 `GOLLUM_BASE` sets the path to the repository that contains the wiki contents, and  
-`GOLLUM_OPTS` allows you to set additional parameters passed to `gollum` on the commandline (see `gollum -h` for documentation on those).
+`GOLLUM_OPTS` allows you to set additional parameters passed to `gollum` on the commandline (see `gollum --help` for documentation on those).
 3. Make the script executable if it isn't already:  
 `chmod +x /etc/init.d/gollum`
 4. Depending on your system, use `service gollum start` or `/etc/init.d/gollum start` to start Gollum.  
