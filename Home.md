@@ -228,6 +228,11 @@ Beside tags, Gollum provides another layer of its own markup - macros. The main 
 * Syntax: `<<AllPages()>>`
 * Result (example): `<ul id="pages"><li>AllPagesMacroPage</li></ul>`
 
+**GlobalTOC**
+* Description: Prints a clickable TOC (all pages site wise)
+* Syntax: `<<GlobalTOC()>>`
+
+
 ## Custom Macros
 
 Each Macro must:
