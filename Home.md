@@ -230,7 +230,7 @@ Beside tags, Gollum provides another layer of its own markup - macros. The main 
 
 **GlobalTOC**
 * Description: Prints a clickable TOC (all pages site wise)
-* Syntax: `<<GlobalTOC()>>`
+* Syntax: `<<GlobalTOC()>>` you can also override the title: `<<GlobalTOC("All pages")>>`
 
 
 ## Custom Macros
