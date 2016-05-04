@@ -299,9 +299,3 @@ By default, Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-al
 
 **Notes:**
 * When using the `Org-mode` markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.
-
-
-{{{{{{
-    alice->bob: Test
-    bob->alice: Test response
-}}}}}}
