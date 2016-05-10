@@ -302,6 +302,6 @@ By default, Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-al
 * When using the `Org-mode` markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.
 
 # Authentication
-Out of the box Gollum doesn't support user authentication. A separate project exists, OmniGollum, that adds OmniAuth for Gollum, [https://github.com/arr2036/omnigollum](https://github.com/arr2036/omnigollum).  With OmniGollum one can numerous OAuth providers (Github, Google, etc).
+Out of the box Gollum doesn't support user authentication. A separate project exists, OmniGollum, that adds OmniAuth for Gollum, [https://github.com/arr2036/omnigollum](https://github.com/arr2036/omnigollum).  With OmniGollum one can add numerous OAuth providers (Github, Google, etc).
 
 A third party guide to configure both Gollum and GollumAuth can be found here: [Gollum authentication guide](http://toadjaw.com/Gollum)
