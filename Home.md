@@ -7,6 +7,7 @@
 1. [Gollum macro reference](#macros)
 1. [Gollum diagram reference](#diagrams)
 1. [Integrating mathematics](#mathematics)
+1. [Authentication](#authentication)
 
 # PAGE TITLES
 
@@ -299,3 +300,8 @@ By default, Gollum uses the `TeX-AMS-MML_HTMLorMML` config with the `autoload-al
 
 **Notes:**
 * When using the `Org-mode` markup, you will have to wrap display math blocks in `#+BEGIN_HTML ... #+END_HTML` blocks.
+
+# Authentication
+Out of the box Gollum doesn't support user authentication. A separate project exists, OmniGollum, that adds OmniAuth for Gollum, [https://github.com/arr2036/omnigollum](https://github.com/arr2036/omnigollum).
+
+A third party guide to configure both Gollum and GollumAuth can be found here: [Gollum authentication guide](http://toadjaw.com/Gollum)
