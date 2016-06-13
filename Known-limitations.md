@@ -1,5 +1,3 @@
-
-***
 ## MISCELLANEOUS
 
 1. Page filenames may contain any printable UTF-8 character except space (U+0020) and forward slash (U+002F). If you commit a page with any of these characters in the name, it will not be accessible via the web interface.
@@ -27,5 +25,3 @@ For example,
 will not work because Gollum's philosophy at the moment is to provide its own facilities for things like this. In this very case, Gollum provides its own [include directive](https://github.com/gollum/gollum/wiki#include-other-pages).
 
 ## TODO: more and more limitations
-
-
