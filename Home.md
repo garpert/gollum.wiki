@@ -145,6 +145,11 @@ Gollum provides a special tag to embed table of contents into a page:
 [[_TOC_]]
 ```
 
+Or with a max depth
+```
+[[TOC|levels = 3]]
+```
+
 **Notes:**
 * It is case sensitive, so always use uppercase.
 * It can also be inserted into subpages.
