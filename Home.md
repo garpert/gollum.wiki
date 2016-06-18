@@ -147,7 +147,7 @@ Gollum provides a special tag to embed table of contents into a page:
 
 Or with a max depth
 ```
-[[TOC|levels = 3]]
+[[_TOC_|levels = 3]]
 ```
 
 **Notes:**
