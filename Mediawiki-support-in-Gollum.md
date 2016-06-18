@@ -1,8 +1,10 @@
 Download the following libraries:
 
-https://github.com/nricciar/wikicloth
-https://github.com/twitter/twitter-text
-https://github.com/knu/ruby-unf
+1. https://github.com/nricciar/wikicloth
+1. https://github.com/twitter/twitter-text
+1. https://github.com/knu/ruby-unf
+1. https://github.com/threedaymonk/htmlentities
+1. https://github.com/nricciar/expression_parser
 
 then ensure your ruby runtime finds them by including them in your RUBYLIB environment variable:
     
