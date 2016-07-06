@@ -39,7 +39,7 @@ git init
 FROM ruby
 RUN apt-get -y update && apt-get -y install libicu-dev
 RUN gem install gollum
-RUN gem install redcarpet org-ruby 
+RUN gem install github-markdown org-ruby 
 VOLUME /wiki
 WORKDIR /wiki
 CMD ["gollum", "--port", "80"]
@@ -49,7 +49,7 @@ EXPOSE 80
 This file will instruct Docker to:
 
 1. baseline its image from the [official Ruby repo on Docker Hub](https://hub.docker.com/_/ruby/)
-2. install developer tools, gollum and its dependencies (e.g. for the GUI)
+2. install developer tools, gollum and its dependencies (e.g. for the GUI). Note: You can install any of the [rendering gems](https://github.com/gollum/gollum/#markups) supported by gollum.
 3. change the working directory of the Docker container to and provide a external symlink (for the actual OS to connect to) for a folder inside the container called `/wiki` 
 4. start the gollum engine automatically on port 80
 5. expose the container's port so we can connect to it on our machine
