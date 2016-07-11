@@ -31,5 +31,5 @@ sanitizer = Gollum::Sanitization.new
 sanitizer.protocols['a']['href'].concat ['ssh', 'vnc'] # Protocols
 sanitizer.elements.concat ['customtag1', 'customtag2'] # Tags
 sanitizer.attributes['a'].push 'target' # Attributes
-Precious::App.set(:wiki_options, {:sanitization => sanitizer})
+Precious::App.set(:wiki_options, {sanitization: sanitizer})
 ```
