@@ -77,5 +77,3 @@ PlantUML can generate diagrams in PNG, SVG and ASCII formats. The way you select
   - PNG:  http://my-own-plantuml.com:8080/plantuml/png
   - SVG:  http://my-own-plantuml.com:8080/plantuml/svg
   - TXT:  http://my-own-plantuml.com:8080/plantuml/txt 
-
-## Set picture size
