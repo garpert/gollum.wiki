@@ -1,1 +1,1 @@
-You can link to custom Macros you've created below! Use a GitHub [gist](https://gist.github.com) to share your code.
+You can link to [custom Macros](https://github.com/gollum/gollum/wiki#macros) you've created below! Use a GitHub [gist](https://gist.github.com) to share your code.
