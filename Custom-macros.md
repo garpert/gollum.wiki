@@ -1,0 +1,1 @@
+You can link to custom Macros you've created below! Use a GitHub [gist](https://gist.github.com) to share your code.
