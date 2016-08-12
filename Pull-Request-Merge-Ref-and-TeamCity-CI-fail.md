@@ -1,6 +1,6 @@
 ### Navigate this page:
 1. [Setting page titles](#page-titles)
-1. [Using subpages](#GitHub Pull Request Merge Ref and TeamCity CI fail)
+1. [Using subpages](#GitHub-Pull-Request-Merge-Ref-and-TeamCity-CI-fail)
 1. [Page sanitization (security note)](#page-sanitization)
 1. [Gollum tag reference](#tags)
 1. [Gollum code block reference](#code-blocks)
@@ -15,7 +15,8 @@
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
 # Custom titles via CLI
 
-### GitHub Pull Request Merge Ref and TeamCity CI fail
+# GitHub Pull Request Merge Ref and TeamCity CI fail
+
 Posted on August 6, 2016
 GitHub has an awesome feature that allows us to build on the potential merge result of a pull request.
 
@@ -35,13 +36,13 @@ TeamCity say you should tie your builds to the /merge for CI, this will build th
 
 However lets look at what happens in GitHub when we merge in Feature 1.
 
-###MasterFeatureBranchGitHubFlowMergedFeature1
+### MasterFeatureBranchGitHubFlowMergedFeature1
 
 The new code goes into master, which will recalculate the merge result on Pull request 2. TeamCity correctly builds the merge reference and validates that the Pull Request will succeed.
 
 However if we look in GitHub we will see the below
 
-UpdateGitHubBranch
+# UpdateGitHubBranch
 
 It now blocks you and prompts you to updates your branch.
 
