@@ -8,7 +8,7 @@
 1. [Gollum diagram reference](#diagrams)
 1. [Integrating mathematics](#mathematics)
 1. [Authentication](#authentication)
-1. [BuildOffDifferentBranchFromTrigger1](#BuildOffDifferentBranchFromTrigger1)
+1. [BuildOffDifferentBranchFromTrigger1](###BuildOffDifferentBranchFromTrigger1)
 
 # PAGE TITLES
 
