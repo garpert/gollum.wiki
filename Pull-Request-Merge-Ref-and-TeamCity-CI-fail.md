@@ -13,9 +13,7 @@
 # PAGE TITLES
 
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
-# PAGE TITLES
-
-### Custom titles via CLI
+# Custom titles via CLI
 
 ### GitHub Pull Request Merge Ref and TeamCity CI fail
 Posted on August 6, 2016
@@ -59,11 +57,11 @@ GitHub should allow you top merge without updating your branch
 TeamCity should allow you to trigger from one ref and build on a different one
 I was able to implement the second result using a build configuration that calls the TeamCity API to trigger a build. However my preference would be number 1 as this is more automated.
 
-#BuildOffDifferentBranchFromTrigger
+# BuildOffDifferentBranchFromTrigger
 
 Inside it looks like this
 
-###BuildOffDifferentBranchFromTrigger1
+### BuildOffDifferentBranchFromTrigger1
 
 Below is example powershell that is used in the trigger build, we had an issue with the SSL cert (even though it wasn’t self signed) so had to disable the check for it to work.
 
