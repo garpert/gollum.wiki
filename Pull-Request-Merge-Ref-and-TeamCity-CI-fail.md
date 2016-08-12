@@ -8,6 +8,7 @@
 1. [Gollum diagram reference](#diagrams)
 1. [Integrating mathematics](#mathematics)
 1. [Authentication](#authentication)
+1. [BuildOffDifferentBranchFromTrigger1](#BuildOffDifferentBranchFromTrigger1)
 
 # PAGE TITLES
 
@@ -62,7 +63,7 @@ BuildOffDifferentBranchFromTrigger
 
 Inside it looks like this
 
-BuildOffDifferentBranchFromTrigger1
+###BuildOffDifferentBranchFromTrigger1
 
 Below is example powershell that is used in the trigger build, we had an issue with the SSL cert (even though it wasn’t self signed) so had to disable the check for it to work.
 
