@@ -12,6 +12,7 @@
 # PAGE TITLES
 
 By default, a page's title will be its file path, relative to repository root (or page file dir), without extension (e.g. `/mordor/Sauron`).
+# PAGE TITLES
 
 ### Custom titles via CLI
 
@@ -35,7 +36,7 @@ TeamCity say you should tie your builds to the /merge for CI, this will build th
 
 However lets look at what happens in GitHub when we merge in Feature 1.
 
-MasterFeatureBranchGitHubFlowMergedFeature1
+###MasterFeatureBranchGitHubFlowMergedFeature1
 
 The new code goes into master, which will recalculate the merge result on Pull request 2. TeamCity correctly builds the merge reference and validates that the Pull Request will succeed.
 
@@ -123,7 +124,7 @@ You will see that we replace the branch name head with merge, so we trigger afte
 
 Also don’t forget to add a VCS trigger for file changes “+:.”, so that it will only run builds when there are changes.
 
-VCSTriggerRule
+###VCSTriggerRule
 
 We are running with this solution this week and I am going to put a request into GitHub support about option 1.
 
