@@ -7,8 +7,8 @@
 1. [Gollum macro reference](#macros)
 1. [Gollum diagram reference](#diagrams)
 1. [Integrating mathematics](#mathematics)
-1. [Authentication](#authentication)
-1. [BuildOffDifferentBranchFromTrigger1](###BuildOffDifferentBranchFromTrigger1)
+1. [BuildOffDifferentBranchFromTrigger](#BuildOffDifferentBranchFromTrigger)
+1. [BuildOffDifferentBranchFromTrigger1](#BuildOffDifferentBranchFromTrigger1)
 
 # PAGE TITLES
 
@@ -49,7 +49,7 @@ It now blocks you and prompts you to updates your branch.
 
 After you click this, the /head and /merge refs will update, as it adds a commit to your branch and recalculates the merge result again, then you need wait for another build to validate the new commit on your branch.
 
-MergeAndHeadRefOnGitHubBranchUpdate
+#MergeAndHeadRefOnGitHubBranchUpdate
 
 This now triggers a second build.And when it completes you can merge.
 
@@ -59,7 +59,7 @@ GitHub should allow you top merge without updating your branch
 TeamCity should allow you to trigger from one ref and build on a different one
 I was able to implement the second result using a build configuration that calls the TeamCity API to trigger a build. However my preference would be number 1 as this is more automated.
 
-BuildOffDifferentBranchFromTrigger
+#BuildOffDifferentBranchFromTrigger
 
 Inside it looks like this
 
