@@ -1,6 +1,6 @@
 ### Navigate this page:
 1. [Setting page titles](#page-titles)
-1. [Using subpages](#subpages)
+1. [Using subpages](#GitHub Pull Request Merge Ref and TeamCity CI fail)
 1. [Page sanitization (security note)](#page-sanitization)
 1. [Gollum tag reference](#tags)
 1. [Gollum code block reference](#code-blocks)
